@@ -1396,7 +1396,7 @@ const ALIAS_FOTOS = {"POSIBLACKBL-W":"POSIBLACKBL","POSIBLACKRD-W":"POSIBLACKRD"
 // El banco sale de uno de dos lados: embebido aquí mismo (copia suelta, anda sin
 // internet) o de un fotos.zip al lado de la página (sitio web).
 const FOTOS_ARCHIVO = 'fotos.zip';
-const VERSION_APP = '3 dic 10:35';
+const VERSION_APP = '3 dic 10:42';
 const bancoEmbebido = () => !!FOTOS_B64;
 async function abrirZipFotos() {
   if (FOTOS_B64) return JSZip.loadAsync(FOTOS_B64, { base64: true });
@@ -4499,6 +4499,28 @@ function brilloLogo(photo) {
   } catch (e) { photo.brillo = null; }
   return photo.brillo;
 }
+// Versión del logo con sus partes blancas en negro; los colores (como el amarillo de Whirlpool) se quedan.
+function versionNegra(photo) {
+  if (photo.negra) return photo.negra;
+  const c = document.createElement('canvas'); c.width = photo.w; c.height = photo.h;
+  try {
+    const x = c.getContext('2d'); x.drawImage(photo.img, 0, 0, photo.w, photo.h);
+    const id = x.getImageData(0, 0, photo.w, photo.h); const d = id.data;
+    let n = 0, blancos = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 128) continue;
+      n++;
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (Math.max(r, g, b) - Math.min(r, g, b) < 40 && (0.299 * r + 0.587 * g + 0.114 * b) > 200) {
+        d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; blancos++;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    photo.fracBlanca = n ? blancos / n : 0;
+  } catch (e) { photo.fracBlanca = 0; }
+  photo.negra = c;
+  return c;
+}
 // ¿El logo es de un solo color (blanco, negro, gris)? Si tiene colores fuertes (como el naranja de Xiaomi), no se pinta.
 function esMonocromo(photo) {
   if (photo.mono !== undefined) return photo.mono;
@@ -4558,10 +4580,10 @@ function drawImageBox(ctx, f, photo, bx, by, bw, bh, placeholder, label, scale) 
   let img = tintea ? tinted(photo, f.tintColor || '#14213D') : photo.img;
   // Logo blanco sobre fondo claro: se pinta en negro para que se vea.
   if (f.type === 'logo' && !tintea && f.autoNegro !== false) {
-    const lg = brilloLogo(photo);
-    if (lg !== null && lg > 0.85) {
+    const neg = versionNegra(photo);
+    if (photo.fracBlanca > 0.2) {
       const fo = brilloFondo(ctx, dx, dy, dw, dh);
-      if (fo !== null && fo > 0.8) img = tinted(photo, '#000000');
+      if (fo !== null && fo > 0.8) img = neg;
     }
   }
   ctx.drawImage(img, src.x, src.y, src.w, src.h, dx, dy, dw, dh);
