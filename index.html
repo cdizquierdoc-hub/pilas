@@ -1396,7 +1396,7 @@ const ALIAS_FOTOS = {"POSIBLACKBL-W":"POSIBLACKBL","POSIBLACKRD-W":"POSIBLACKRD"
 // El banco sale de uno de dos lados: embebido aquí mismo (copia suelta, anda sin
 // internet) o de un fotos.zip al lado de la página (sitio web).
 const FOTOS_ARCHIVO = 'fotos.zip';
-const VERSION_APP = '3 dic 10:42';
+const VERSION_APP = '3 dic 10:49';
 const bancoEmbebido = () => !!FOTOS_B64;
 async function abrirZipFotos() {
   if (FOTOS_B64) return JSZip.loadAsync(FOTOS_B64, { base64: true });
@@ -4541,8 +4541,10 @@ function esMonocromo(photo) {
 // Brillo medio del fondo que quedará detrás del logo (lo que ya está dibujado en el lienzo).
 function brilloFondo(ctx, x, y, w, h) {
   try {
-    const X = Math.max(0, Math.round(x)), Y = Math.max(0, Math.round(y));
-    const W = Math.max(1, Math.round(w)), H = Math.max(1, Math.round(h));
+    // getImageData usa píxeles reales del lienzo: hay que aplicar la escala del lienzo a las coordenadas
+    const m = ctx.getTransform();
+    const X = Math.max(0, Math.round(m.a * x + m.e)), Y = Math.max(0, Math.round(m.d * y + m.f));
+    const W = Math.max(1, Math.round(Math.abs(m.a) * w)), H = Math.max(1, Math.round(Math.abs(m.d) * h));
     const d = ctx.getImageData(X, Y, W, H).data;
     let suma = 0, n = 0;
     for (let i = 0; i < d.length; i += 16) { suma += (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255; n++; }
