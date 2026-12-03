@@ -1396,7 +1396,7 @@ const ALIAS_FOTOS = {"POSIBLACKBL-W":"POSIBLACKBL","POSIBLACKRD-W":"POSIBLACKRD"
 // El banco sale de uno de dos lados: embebido aquí mismo (copia suelta, anda sin
 // internet) o de un fotos.zip al lado de la página (sitio web).
 const FOTOS_ARCHIVO = 'fotos.zip';
-const VERSION_APP = '26 nov 19:59';
+const VERSION_APP = '3 dic 10:08';
 const bancoEmbebido = () => !!FOTOS_B64;
 async function abrirZipFotos() {
   if (FOTOS_B64) return JSZip.loadAsync(FOTOS_B64, { base64: true });
@@ -4483,6 +4483,33 @@ function tinted(data, color) {
   }
   return data.tints[color];
 }
+// Brillo medio (0 negro, 1 blanco) de los píxeles opacos de un logo; se guarda en el propio logo.
+function brilloLogo(photo) {
+  if (photo.brillo !== undefined) return photo.brillo;
+  try {
+    const c = document.createElement('canvas'); c.width = photo.w; c.height = photo.h;
+    const x = c.getContext('2d'); x.drawImage(photo.img, 0, 0, photo.w, photo.h);
+    const d = x.getImageData(0, 0, photo.w, photo.h).data;
+    let suma = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 128) continue;
+      suma += (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255; n++;
+    }
+    photo.brillo = n ? suma / n : null;
+  } catch (e) { photo.brillo = null; }
+  return photo.brillo;
+}
+// Brillo medio del fondo que quedará detrás del logo (lo que ya está dibujado en el lienzo).
+function brilloFondo(ctx, x, y, w, h) {
+  try {
+    const X = Math.max(0, Math.round(x)), Y = Math.max(0, Math.round(y));
+    const W = Math.max(1, Math.round(w)), H = Math.max(1, Math.round(h));
+    const d = ctx.getImageData(X, Y, W, H).data;
+    let suma = 0, n = 0;
+    for (let i = 0; i < d.length; i += 16) { suma += (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255; n++; }
+    return n ? suma / n : null;
+  } catch (e) { return null; }
+}
 function drawImageBox(ctx, f, photo, bx, by, bw, bh, placeholder, label, scale) {
   if (!photo) {
     if (!placeholder) return;
@@ -4509,7 +4536,15 @@ function drawImageBox(ctx, f, photo, bx, by, bw, bh, placeholder, label, scale) 
     const m = Math.max(bw, bh);
     ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = m * 0.04 * scale; ctx.shadowOffsetY = m * 0.018 * scale;
   }
-  const img = f.type === 'logo' && f.tint ? tinted(photo, f.tintColor || '#14213D') : photo.img;
+  let img = f.type === 'logo' && f.tint ? tinted(photo, f.tintColor || '#14213D') : photo.img;
+  // Logo blanco sobre fondo claro: se pinta en negro para que se vea.
+  if (f.type === 'logo' && !f.tint && f.autoNegro !== false) {
+    const lg = brilloLogo(photo);
+    if (lg !== null && lg > 0.85) {
+      const fo = brilloFondo(ctx, dx, dy, dw, dh);
+      if (fo !== null && fo > 0.8) img = tinted(photo, '#000000');
+    }
+  }
   ctx.drawImage(img, src.x, src.y, src.w, src.h, dx, dy, dw, dh);
   ctx.restore();
 }
@@ -6026,6 +6061,7 @@ function renderProps() {
        <div class="checks">
          <label><input type="checkbox" data-prop="trim" ${f.trim !== false ? 'checked' : ''}> Recortar márgenes transparentes</label>
          <label><input type="checkbox" data-prop="tint" ${f.tint ? 'checked' : ''}> Pintar todos los logos de un solo color</label>
+         <label><input type="checkbox" data-prop="autoNegro" ${f.autoNegro !== false ? 'checked' : ''}> Negro si el logo es blanco y el fondo es claro</label>
        </div>
        <label class="field" ${f.tint ? '' : 'hidden'} id="tintField"><span>Color del logo</span><input type="color" data-prop="tintColor" value="${esc(/^#[0-9a-f]{6}$/i.test(f.tintColor) ? f.tintColor : '#14213d')}"></label>
        <div class="field"><span>Aparece en</span>${show}</div>` + posHTML(f) + layer;
