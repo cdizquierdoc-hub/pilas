@@ -1396,7 +1396,7 @@ const ALIAS_FOTOS = {"POSIBLACKBL-W":"POSIBLACKBL","POSIBLACKRD-W":"POSIBLACKRD"
 // El banco sale de uno de dos lados: embebido aquí mismo (copia suelta, anda sin
 // internet) o de un fotos.zip al lado de la página (sitio web).
 const FOTOS_ARCHIVO = 'fotos.zip';
-const VERSION_APP = '3 dic 10:08';
+const VERSION_APP = '3 dic 10:35';
 const bancoEmbebido = () => !!FOTOS_B64;
 async function abrirZipFotos() {
   if (FOTOS_B64) return JSZip.loadAsync(FOTOS_B64, { base64: true });
@@ -4499,6 +4499,23 @@ function brilloLogo(photo) {
   } catch (e) { photo.brillo = null; }
   return photo.brillo;
 }
+// ¿El logo es de un solo color (blanco, negro, gris)? Si tiene colores fuertes (como el naranja de Xiaomi), no se pinta.
+function esMonocromo(photo) {
+  if (photo.mono !== undefined) return photo.mono;
+  try {
+    const c = document.createElement('canvas'); c.width = photo.w; c.height = photo.h;
+    const x = c.getContext('2d'); x.drawImage(photo.img, 0, 0, photo.w, photo.h);
+    const d = x.getImageData(0, 0, photo.w, photo.h).data;
+    let n = 0, colo = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 128) continue;
+      n++;
+      if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 40) colo++;
+    }
+    photo.mono = n ? (colo / n) < 0.15 : true;
+  } catch (e) { photo.mono = true; }
+  return photo.mono;
+}
 // Brillo medio del fondo que quedará detrás del logo (lo que ya está dibujado en el lienzo).
 function brilloFondo(ctx, x, y, w, h) {
   try {
@@ -4536,9 +4553,11 @@ function drawImageBox(ctx, f, photo, bx, by, bw, bh, placeholder, label, scale) 
     const m = Math.max(bw, bh);
     ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = m * 0.04 * scale; ctx.shadowOffsetY = m * 0.018 * scale;
   }
-  let img = f.type === 'logo' && f.tint ? tinted(photo, f.tintColor || '#14213D') : photo.img;
+  // Se pinta de un color solo si la opción está activa Y el logo es monocromo; los logos a color no se tocan.
+  const tintea = f.type === 'logo' && f.tint && esMonocromo(photo);
+  let img = tintea ? tinted(photo, f.tintColor || '#14213D') : photo.img;
   // Logo blanco sobre fondo claro: se pinta en negro para que se vea.
-  if (f.type === 'logo' && !f.tint && f.autoNegro !== false) {
+  if (f.type === 'logo' && !tintea && f.autoNegro !== false) {
     const lg = brilloLogo(photo);
     if (lg !== null && lg > 0.85) {
       const fo = brilloFondo(ctx, dx, dy, dw, dh);
@@ -6060,7 +6079,7 @@ function renderProps() {
        <div class="field"><span>Alineación vertical</span>${seg('valign', f.valign, [['top', 'Arriba'], ['middle', 'Centro'], ['bottom', 'Abajo']])}</div>
        <div class="checks">
          <label><input type="checkbox" data-prop="trim" ${f.trim !== false ? 'checked' : ''}> Recortar márgenes transparentes</label>
-         <label><input type="checkbox" data-prop="tint" ${f.tint ? 'checked' : ''}> Pintar todos los logos de un solo color</label>
+         <label><input type="checkbox" data-prop="tint" ${f.tint ? 'checked' : ''}> Pintar de un solo color los logos monocromos (los de color no se tocan)</label>
          <label><input type="checkbox" data-prop="autoNegro" ${f.autoNegro !== false ? 'checked' : ''}> Negro si el logo es blanco y el fondo es claro</label>
        </div>
        <label class="field" ${f.tint ? '' : 'hidden'} id="tintField"><span>Color del logo</span><input type="color" data-prop="tintColor" value="${esc(/^#[0-9a-f]{6}$/i.test(f.tintColor) ? f.tintColor : '#14213d')}"></label>
