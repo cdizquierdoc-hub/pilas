@@ -11,7 +11,7 @@ La copia suelta no cambia: esa sigue llevando todo adentro y anda sin internet.
 De paso sella la fecha de compilación, que se ve en el encabezado: así se sabe de un
 vistazo si lo que está abierto en el navegador es lo último o una copia en caché.
 """
-import base64, datetime, io, json, os, sys, zoneinfo
+import base64, datetime, hashlib, io, json, os, sys, zipfile, zoneinfo
 
 FUENTE = '/mnt/user-data/outputs/generador-piezas-promo.html'
 DESTINO = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/pilas'
@@ -41,6 +41,25 @@ os.makedirs(DESTINO, exist_ok=True)
 io.open(os.path.join(DESTINO, 'fotos.zip'), 'wb').write(zip_bytes)
 
 liviano = s[:i] + s[j:]
+# Cada foto va también suelta, con la huella de su contenido como nombre: la página baja solo las que usa
+lista = {}
+carpeta = os.path.join(DESTINO, 'fotos')
+os.makedirs(carpeta, exist_ok=True)
+with zipfile.ZipFile(io.BytesIO(zip_bytes)) as z:
+    for n in z.namelist():
+        if n.endswith('/'):
+            continue
+        datos = z.read(n)
+        huella = hashlib.sha1(datos).hexdigest()[:16]
+        lista[n.rsplit('.', 1)[0]] = huella
+        f = os.path.join(carpeta, huella + '.webp')
+        if not os.path.exists(f):
+            io.open(f, 'wb').write(datos)
+for n in os.listdir(carpeta):
+    if n[:-5] not in set(lista.values()):
+        os.remove(os.path.join(carpeta, n))
+assert liviano.count('const FOTOS_LISTA = {}, FOTOS_PESO = 0;') == 1
+liviano = liviano.replace('const FOTOS_LISTA = {}, FOTOS_PESO = 0;', 'const FOTOS_LISTA = ' + json.dumps(lista, ensure_ascii=False, separators=(',', ':')) + ', FOTOS_PESO = %d;' % len(zip_bytes))
 # Las imágenes de "Novedades" también viajan aparte: en el sitio son archivos sueltos
 NOV = 'const NOVEDADES_IMG = '
 a = liviano.index(NOV) + len(NOV)
@@ -56,5 +75,5 @@ io.open(os.path.join(DESTINO, 'index.html'), 'w', encoding='utf-8').write(livian
 mb = lambda n: n / 1048576
 print('completo     %6.2f MB  (la copia suelta, sin cambios)' % mb(len(s.encode())))
 print('index.html   %6.2f MB  (lo que baja el equipo al abrir el link)' % mb(len(liviano.encode())))
-print('fotos.zip    %6.2f MB  (se baja una vez y queda en caché)' % mb(len(zip_bytes)))
+print('fotos.zip    %6.2f MB  (respaldo; la página usa las fotos sueltas)' % mb(len(zip_bytes)))
 print('sellada como: %s' % sello)

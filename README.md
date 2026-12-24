@@ -24,6 +24,9 @@ Sin servidor y sin instalación. El sitio son dos archivos:
 
 - **`index.html`** (1,3 MB comprimido): el programa, los logos de las marcas, el
   maestro de productos y TV Wall Studio.
+- **`fotos/`**: las mismas fotos sueltas. La página baja solo las que usa la matriz y las
+  guarda en el navegador. Las genera `construir_sitio.py`. Si `fotos.zip` cambia y todavía
+  no se ha reconstruido el sitio, la página usa el zip nuevo.
 - **`fotos.zip`** (9,2 MB): el banco de fotos de producto, en WebP con fondo
   transparente. Se baja una vez y queda en caché, así que arreglar algo del
   código no obliga a nadie a bajarlo de nuevo.
