@@ -159,7 +159,26 @@ button,input,select,textarea{font:inherit;color:inherit}
 .esp-dl{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:12px}
 .esp-dl[hidden],.esp-dl>div[hidden]{display:none}
 .esp-dl .field{margin:8px 0 0}
+#dlgNov{width:min(1060px,94vw,calc((100vh - 170px)*1.7778));max-width:none}
+.nov-marco{position:relative;aspect-ratio:16/9;background:#F7F5FC}
+.nov-marco img{display:block;width:100%;height:100%}
+#novZonas button{position:absolute;border:0;background:transparent;border-radius:14px;cursor:pointer}
+#novZonas button:hover{background:rgba(100,72,157,.09)}
+.nov-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px}
+.nov-izq{display:flex;align-items:center;gap:12px}
+#novPuntos{display:flex;align-items:center}
+#novPuntos button{border:0;background:transparent;padding:7px 4px;cursor:pointer}
+#novPuntos button::before{content:"";display:block;width:9px;height:9px;border-radius:9px;background:var(--line)}
+#novPuntos button[aria-current]::before{width:24px;background:var(--brand)}
+#novLista{padding:6px 18px 18px;width:min(640px,90vw);max-height:70vh;overflow:auto;display:grid;gap:10px}
+.nov-item{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px}
+.nov-item img{width:150px;aspect-ratio:16/9;border-radius:6px;display:block}
+.nov-item b{display:block;font-size:16.5px;line-height:1.25}.nov-item span{color:var(--ink-2);font-size:13.5px}
+@media (min-width:1100px) and (max-width:1500px){.topbar{gap:8px 12px;padding:10px 16px}.topbar .quick{gap:5px}.topbar .chipbtn{padding:5px 9px;font-size:12.5px}.topbar .tab{padding:7px 10px;font-size:14px}}
+@media (max-width:640px){#novPuntos{display:none}.nov-item{grid-template-columns:96px 1fr auto;gap:10px}.nov-item img{width:96px}}
 #dlgEspCampos{padding:6px 18px;width:min(520px,88vw);max-height:65vh;overflow:auto}
+
+.menu{max-width:min(400px,92vw)}
 #editSeg{flex-wrap:wrap;overflow:visible}
 #editSeg button{flex:1 1 30%}
 .board-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:14px}
@@ -346,6 +365,7 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
     <button class="chipbtn" id="btnLogos" aria-haspopup="true">Logos <b id="cntLogos">0</b></button>
     <button class="chipbtn" id="btnGuardarHist" title="Guarda lo que llevas: plantillas, matriz, correcciones y fotos">Guardar en historial</button>
     <button class="chipbtn" id="btnHist" title="Lo que has armado antes">Historial <b id="cntHist">0</b></button>
+    <button class="chipbtn" id="btnNov" title="Qué cambió en cada actualización y cómo se usa">Novedades</button>
     <button class="chipbtn" id="btnUsuario" title="Cambiar de persona">👤 <b id="nomUsuario">—</b></button>
     <span class="ver" id="verApp" title="Cuándo se armó esta versión"></span>
   </div>
@@ -492,6 +512,7 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
         <div class="row-actions">
           <button class="btn" id="btnOpenMx">Subir Excel o CSV</button>
           <button class="btn" id="btnPasteMx">Pegar desde Excel</button>
+          <button class="btn" id="btnBlanco">Excel en blanco</button>
         </div>
         <div class="paste" id="pasteBox" hidden>
           <textarea id="pasteArea" placeholder="Copia en Excel las filas con sus encabezados y pégalas aquí"></textarea>
@@ -694,6 +715,15 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
 <input type="file" id="fileLogoDir" webkitdirectory multiple hidden>
 <input type="file" id="fileLogoFiles" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" multiple hidden>
 <input type="file" id="fileImagen" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog id="dlgNov" aria-labelledby="dlgNovTitulo">
+  <div class="dlg-head"><h3 id="dlgNovTitulo">Novedades</h3><button class="btn" type="button" id="novCerrar">Cerrar</button></div>
+  <div class="nov-marco"><img id="novImg" alt=""><div id="novZonas"></div></div>
+  <div class="nov-pie"><div class="nov-izq"><div id="novPuntos"></div><span class="muted" id="novCuenta"></span></div><div class="row-actions"><button class="link" type="button" id="novIndice" hidden>Ver los casos</button><button class="btn" type="button" id="novAtras">Atrás</button><button class="btn btn-ink" type="button" id="novSig">Siguiente</button></div></div>
+</dialog>
+<dialog id="dlgNovLista" aria-labelledby="dlgNovListaT">
+  <div class="dlg-head"><h3 id="dlgNovListaT">Historial de actualizaciones</h3><button class="btn" type="button" id="novListaCerrar">Cerrar</button></div>
+  <div id="novLista"></div>
+</dialog>
 <dialog id="dlgEsp" aria-labelledby="dlgEspTitle">
   <div class="dlg-head"><h3 id="dlgEspTitle">Precio desde</h3><button class="btn" type="button" id="dlgEspClose">Cerrar</button></div>
   <div id="dlgEspCampos"></div>
@@ -1456,7 +1486,7 @@ const ALIAS_FOTOS = {"PAPELREGALOROJCRE":"PAPELREGALOBLACRE","POSIBLACKBL-W":"PO
 // El banco sale de uno de dos lados: embebido aquí mismo (copia suelta, anda sin
 // internet) o de un fotos.zip al lado de la página (sitio web).
 const FOTOS_ARCHIVO = 'fotos.zip';
-const VERSION_APP = '24 dic 11:53';
+const VERSION_APP = '24 dic 12:17';
 const bancoEmbebido = () => !!FOTOS_B64;
 async function abrirZipFotos() {
   if (FOTOS_B64) return JSZip.loadAsync(FOTOS_B64, { base64: true });
@@ -3610,20 +3640,21 @@ function parseDelimited(text) {
 async function loadMatrixFile(file) {
   if (typeof XLSX === 'undefined') throw new Error('No se pudo cargar el lector de Excel. Revisa tu conexión y recarga la página.');
   const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-  let lastErr = null, base = null, hoja = '', esp = [];
+  let lastErr = null, base = null, hoja = '', esp = [], vacias = 0;
   for (const sn of wb.SheetNames) {
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: false, defval: '' });
     const e1 = leerEspeciales(aoa);
-    if (e1) { esp = esp.concat(e1); continue; }
+    if (e1) { esp = esp.concat(e1); if (!e1.length) vacias++; continue; }
     if (base) continue;
     try { base = buildRows(aoa); hoja = sn; } catch (e) { lastErr = e; }
   }
+  if (!base && !esp.length && vacias) throw new Error('Ese Excel está vacío: llena al menos una fila debajo de los encabezados y vuelve a subirlo.');
   if (!base && !esp.length) throw lastErr || new Error('El archivo no tiene hojas con datos.');
-  const nD = esp.filter(r => tipoEspecial(r) === 'desde').length, nA = esp.length - nD;
-  if (!base) base = { rows: [], columns: MATRIX_HEADERS.map(h => normalizeKey(h.split('\n')[0])) };
+  if (!base) return sumarEspeciales(esp, file.name);
   base.rows = esp.concat(base.rows);
   setMatrix(base, file.name + (hoja && wb.SheetNames.length > 1 ? ' (hoja ' + hoja + ')' : ''), false);
-  if (esp.length) toast('También cargué ' + [nD ? nD + (nD === 1 ? ' precio desde' : ' precios desde') : '', nA ? nA + (nA === 1 ? ' autoliquidable' : ' autoliquidables') : ''].filter(Boolean).join(' y ') + '. Están arriba de los productos.');
+  const nP = base.rows.length - esp.length;
+  return `Cargaste ${nP} ${nP === 1 ? 'producto' : 'productos'}${esp.length ? ' y ' + esp.length + (esp.length === 1 ? ' pieza' : ' piezas') + ' de precios desde o autoliquidables' : ''} de ${file.name}.`;
 }
 function setMatrix(res, name, isDemo) {
   const wasPiece = !!state.piece; state.piece = null;
@@ -5987,7 +6018,7 @@ function updateSteps() {
     }
   }
   $('#stepTpl').classList.toggle('done', !!t);
-  $('#mxStatus').textContent = state.rows.length ? `${state.rows.filter(r => !tipoEspecial(r)).length} productos de ${state.mxName}.` + ESPECIALES.map(t => { const n = state.rows.filter(r => tipoEspecial(r) === t).length; return n ? ` ${n} ${n === 1 ? (t === 'desde' ? 'precio desde' : 'autoliquidable') : KIND_LABEL[t]}.` : ''; }).join('') : 'Todavía no hay matriz.';
+  $('#mxStatus').textContent = state.rows.length ? (() => { const n = state.rows.filter(r => !tipoEspecial(r)).length, l = [n ? `${n} productos` : ''].concat(ESPECIALES.map(t => { const m = state.rows.filter(r => tipoEspecial(r) === t).length; return m ? `${m} ${m === 1 ? (t === 'desde' ? 'precio desde' : 'autoliquidable') : KIND_LABEL[t]}` : ''; })).filter(Boolean); return l.join(', ').replace(/, ([^,]*)$/, ' y $1') + ` de ${state.mxName}.`; })() : 'Todavía no hay matriz.';
   $('#stepMx').classList.toggle('done', state.rows.length > 0 && !state.isDemo);
   const total = state.photos.size, withP = state.rows.filter(r => r.photoFile).length;
   const phBtn = $('#btnPhotos');
@@ -7320,7 +7351,94 @@ const MUESTRA_ESP = {
 };
 const filasMuestra = {};
 const filaMuestra = t => filasMuestra[t] || (filasMuestra[t] = filaEspecial(t, Object.assign({}, MUESTRA_ESP[t])));
+
+/* --- Excel en blanco para llenar a mano, sin pasar por las diapositivas --- */
+const AYUDA_DESDE = [['COLUMNA', 'QUÉ ESCRIBIR', 'EJEMPLO', '¿OBLIGATORIO?'],
+  ['TÍTULO', 'Lo que se anuncia', 'Audio', 'Sí'], ['TIPO DE OFERTA', 'Uno de estos: ' + TIPOS_DESDE.join(', '), 'PRECIO DESDE', 'Sí'], ['VALOR', 'El precio, la cuota o el % de descuento', '59.99', 'Sí'],
+  ['PRODUCTOS (CÓDIGOS)', 'Los códigos, separados por punto y coma. Si dos van juntos, únelos con +', 'B515; VOLT-140; RNC5', 'Sí'],
+  ['FORMA DE PAGO', 'CREDITO o CONTADO. Con CREDITO sale la franja de Resuelve', 'CONTADO', 'No'], ['VIGENCIA', 'Las fechas de la promoción', '23 al 27 dic. 2026', 'No'], ['TEXTO ADICIONAL', 'Una condición corta', 'Hasta agotar stock.', 'No'], ['DIAPOSITIVA y OBSERVACIONES', 'Déjalas vacías: las llena PILAS cuando lee diapositivas', '', 'No']];
+const AYUDA_AUTO = [['COLUMNA', 'QUÉ ESCRIBIR', 'EJEMPLO', '¿OBLIGATORIO?'],
+  ['TIPO DE REGALO', 'AUTOLIQUIDABLE si paga algo más en la cuota. REGALO POR MONTO si compra desde cierto valor. REGALO POR COMPRA si compra un tipo de producto', 'AUTOLIQUIDABLE', 'Sí'],
+  ['VALOR EXTRA EN LA CUOTA', 'Lo que se suma a la cuota', '0.99', 'Solo en AUTOLIQUIDABLE'], ['MONTO DESDE', 'Desde cuánto debe comprar', '699', 'Solo en REGALO POR MONTO'], ['APLICA A', 'Qué debe comprar', 'TV', 'Solo en REGALO POR COMPRA'],
+  ['PRODUCTOS (CÓDIGOS)', 'Los códigos de los regalos, separados por punto y coma', 'SMCLC2SL; FS40-23MTBN', 'Sí'], ['NOMBRES', 'El nombre de cada regalo, en el mismo orden', 'Licuadora; Ventilador', 'No'],
+  ['FORMA DE PAGO', 'CREDITO, CONTADO o TODAS LAS FORMAS DE PAGO', 'CREDITO', 'No'], ['FRASE', 'La frase grande. Si la dejas vacía, PILAS la arma', '¡Llévate una licuadora!', 'No'], ['VIGENCIA', 'Las fechas de la promoción', '23 al 27 dic. 2026', 'No'], ['TEXTO ADICIONAL', 'Una condición corta', 'Hasta agotar stock.', 'No'], ['DIAPOSITIVA y OBSERVACIONES', 'Déjalas vacías: las llena PILAS cuando lee diapositivas', '', 'No']];
+async function descargarExcelEnBlanco(t) {
+  const wb = XLSX.utils.book_new();
+  const hoja = (aoa, anchos, nombre) => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = anchos.map(w => ({ wch: w })); XLSX.utils.book_append_sheet(wb, ws, nombre); };
+  if (t !== 'autoliquidable') hoja(aoaDesde([]), [22, 30, 24, 10, 16, 60, 30, 12, 20], HOJA_DESDE);
+  if (t !== 'desde') hoja(aoaAutos([]), [22, 22, 14, 26, 26, 34, 44, 40, 30, 30, 12, 20], HOJA_AUTO);
+  if (t !== 'autoliquidable') hoja(AYUDA_DESDE, [30, 78, 32, 26], 'Cómo llenar Precios desde');
+  if (t !== 'desde') hoja(AYUDA_AUTO, [30, 100, 32, 28], 'Cómo llenar Autoliquid.');
+  const nombre = t === 'desde' ? 'precios_desde_en_blanco.xlsx' : 'autoliquidables_en_blanco.xlsx';
+  const r = await saveFile(nombre, new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  toast(r.ok ? 'Se descargó ' + nombre + '. Llena una fila por gráfica y súbelo con "Subir Excel o CSV".' : r.msg);
+}
+// Un Excel que solo trae precios desde o autoliquidables se suma: los productos cargados se quedan.
+// Si ya había piezas de ese mismo tipo, manda el archivo nuevo.
+function sumarEspeciales(esp, nombre) {
+  const tipos = new Set(esp.map(tipoEspecial)), propias = state.isDemo ? [] : state.rows, quedan = propias.filter(r => !tipos.has(tipoEspecial(r)));
+  const cambia = propias.length - quedan.length, prod = quedan.filter(r => !tipoEspecial(r)).length;
+  const cols = !state.isDemo && state.columns.length ? state.columns : MATRIX_HEADERS.map(h => normalizeKey(h.split('\n')[0]));
+  setMatrix({ rows: esp.concat(quedan), columns: cols }, prod ? state.mxName : nombre, false);
+  const n = t => esp.filter(r => tipoEspecial(r) === t).length, txt = [n('desde') ? n('desde') + (n('desde') === 1 ? ' precio desde' : ' precios desde') : '', n('autoliquidable') ? n('autoliquidable') + (n('autoliquidable') === 1 ? ' autoliquidable' : ' autoliquidables') : ''].filter(Boolean).join(' y ');
+  return `Cargaste ${txt} de ${nombre}.` + (cambia ? ' Reemplazaron a los que había.' : '') + (prod ? ` Tus ${prod} productos siguen ahí.` : '');
+}
 /*FIN ESPECIALES*/
+
+/*NOVEDADES*/
+/* ---------- novedades: qué cambió y cómo se usa ------------------------------
+   Con cada actualización importante se agrega una entrada ARRIBA de la lista, con sus slides.
+   Sale sola la primera vez que se abre PILAS después de publicarla, una vez por navegador,
+   y queda en el botón "Novedades". Los arreglos pequeños no van aquí.
+   zonas: recuadros de un slide que llevan a otro, en % del slide [x, y, ancho, alto, destino]. */
+const NOVEDADES = /*LISTA*/[{"id": "2026-12-24", "nombre": "Precios desde y autoliquidables", "fecha": "24 dic 2026", "indice": 3, "zonas": {"3": [[4.06, 24.6, 29.48, 47, 5, "Caso A: las diapositivas"], [35.26, 24.6, 29.48, 47, 8, "Caso B: solo los datos o un Excel"], [66.46, 24.6, 29.48, 47, 12, "Caso C: una sola gráfica"]]}, "slides": ["Actualización del 24 de diciembre. Precios desde y autoliquidables. Qué son, dónde hacer clic y qué pasa en cada caso.", "Lo nuevo. Ahora PILAS hace dos gráficas más. Precio desde Un precio gancho para varios productos: “Audio desde $59,99”. Sale en video: el precio se queda fijo y los productos van pasando. Autoliquidable o regalo Lo que el cliente se lleva por comprar: “Por $0,99 más en tu cuota” o “Por compras desde $1.299”. Sale en imagen.", "Empieza aquí. ¿Qué tienes a la mano?. A Las diapositivas El PowerPoint que manda el área comercial. PILAS lo lee y arma todo. Slides 5 a 7 B Solo los datos o un Excel Solo autoliquidables, solo precios desde, o los dos. No necesitas diapositivas. Slides 8 a 11 C Una sola gráfica La escribes directo en PILAS, sin ningún archivo. Slide 12. En los tres casos Primero carga las plantillas (slide 4). Al final revisas y descargas igual (slides 13 y 14).", "Siempre primero. Carga las plantillas de la cadena. 1 En el panel de la izquierda, cuadro 1, haz clic en Cargar plantillas. 2 Elige el .zip de tu cadena. No lo descomprimas. Qué pasa después Stories, TV Wall y Post dicen cuántas plantillas tienen. Si después cargas otra cadena, se quitan las de la anterior.", "Caso A: tengo las diapositivas. Sube el PowerPoint. 1 En el cuadro 2, haz clic en Sube tus diapositivas y descarga la matriz. 2 Elige tu archivo .pptx y espera. Qué pasa después Se descarga un Excel y aparece “Listo”. Si las láminas son fotos puede tardar varios minutos: no cierres la pestaña.", "Caso A: tengo las diapositivas. Revisa el Excel que se descargó. 1 Ábrelo y mira abajo: tiene las hojas Precios desde y Autoliquidables. 2 Lee la columna OBSERVACIONES. Ahí dice qué falta. 3 Corrige lo que haga falta y guarda. Ten en cuenta Cada fila es una gráfica. Si una hoja está vacía, es que las diapositivas no traían de esas.", "Caso A: tengo las diapositivas. Vuelve a subir el Excel a PILAS. 1 En el cuadro 2, haz clic en Subir Excel o CSV y elige el que guardaste. Qué pasa después Las gráficas nuevas aparecen a la derecha, arriba de los productos. Atajo ¿No corregiste nada? Haz clic en Usar estas filas aquí, debajo del botón de diapositivas, y te ahorras este paso.", "Caso B: solo tengo los datos o un Excel. Descarga el Excel en blanco. 1 En el cuadro 2, haz clic en Excel en blanco. 2 Elige De precios desde o De autoliquidables. Qué pasa después Se descarga un Excel vacío, con otra hoja que explica qué va en cada columna. ¿Ya tienes tu propio Excel? Súbelo directo si sus columnas se llaman igual que las del Excel en blanco.", "Caso B: solo tengo los datos o un Excel. Llena el de precios desde. 1 TÍTULO: lo que se anuncia. 2 TIPO DE OFERTA: PRECIO DESDE, CUOTA SEMANAL DESDE, CUOTA MENSUAL DESDE o HASTA % DCTO. 3 VALOR: el precio, la cuota o el porcentaje. 4 PRODUCTOS: los códigos, separados por punto y coma.", "Caso B: solo tengo los datos o un Excel. Llena el de autoliquidables. Si el cliente… TIPO DE REGALO Llena también paga $0,99 más en la cuota AUTOLIQUIDABLE VALOR EXTRA EN LA CUOTA: 0.99 compra desde $699 REGALO POR MONTO MONTO DESDE: 699 compra una TV REGALO POR COMPRA APLICA A: TV. Siempre PRODUCTOS (CÓDIGOS): los códigos de los regalos, separados por punto y coma. Si pones varios, el cliente elige uno. Opcional NOMBRES: Licuadora; Ventilador. FRASE: si la dejas vacía, PILAS la escribe sola.", "Caso B: solo tengo los datos o un Excel. Súbelo y mira qué pasa con lo que ya tenías. En el cuadro 2, haz clic en Subir Excel o CSV y elige tu archivo. Subes solo autoliquidables Se agregan. Tus productos y tus precios desde se quedan. Subes solo precios desde Se agregan. Tus productos y tus autoliquidables se quedan. Subes otra vez del mismo tipo El archivo nuevo reemplaza a los de ese tipo. Lo demás se queda. Subes un Excel que trae productos Empieza de cero: reemplaza todo. Sube primero ese y después los otros.", "Caso C: es una sola gráfica. Créala sin ningún archivo. 1 Arriba a la derecha, haz clic en + Precio desde o + Autoliquidable. 2 Llena los cuadros. En Productos van los códigos, separados por punto y coma. 3 Haz clic en Guardar. Qué pasa después La gráfica aparece junto a las demás. Si te equivocaste, ábrela con Editar datos y productos.", "Para terminar. Revisa cada gráfica. 1 Haz clic en la imagen: se abre grande y el precio desde se mueve. 2 Lista en verde: está bien. En rojo: dice qué falta. 3 Quita el visto del formato que no quieras. 4 Editar datos y productos corrige el precio o los códigos.", "Para terminar. Descarga. 1 Elige si los precios desde salen en video, imagen o los dos. 2 Haz clic en Descargar precios desde. 3 Haz clic en Descargar autoliquidables. Qué pasa después Baja un .zip con las carpetas stories, posts y tvwall. Si es un solo archivo, baja suelto. Mientras se crean los videos, no cierres la pestaña.", "Si algo sale mal. Qué dice PILAS y qué haces. “Falta la plantilla” Carga el .zip de la cadena en el cuadro 1. “Sin foto de…” Arriba, haz clic en Fotos y Elegir fotos sueltas. El archivo se llama como el código. Si el código tiene /, usa _. “Faltan los productos”, “Falta el valor” o “Falta el título” Haz clic en Editar datos y productos y escríbelo. “Ese Excel está vacío” Llena al menos una fila debajo de los encabezados y súbelo otra vez. “Este navegador no crea videos MP4” Abre PILAS en Chrome o Edge, en una computadora."]}]/*FIN LISTA*/;
+const NOVEDADES_IMG = {};
+const NOV_SITIO = 'https://cdizquierdoc-hub.github.io/pilas/', NOV_CLAVE = 'pilas-novedad-vista';
+let novAbierta = null, novN = 0;
+const novRuta = (nv, i) => 'novedades/' + nv.id + '/' + (i + 1) + '.webp';
+function novImagen(img, nv, i) {
+  const r = novRuta(nv, i); img.onerror = () => { img.onerror = null; img.src = NOV_SITIO + r; };   // la copia suelta sin las imágenes las pide al sitio
+  img.src = NOVEDADES_IMG[r] ? 'data:image/webp;base64,' + NOVEDADES_IMG[r] : r;
+}
+function novIr(i) {
+  const nv = novAbierta, tot = nv.slides.length; novN = Math.max(0, Math.min(tot - 1, i));
+  const img = $('#novImg'); img.alt = nv.slides[novN]; novImagen(img, nv, novN);
+  if (novN + 1 < tot) novImagen(new Image(), nv, novN + 1);
+  $('#novZonas').innerHTML = ((nv.zonas || {})[novN + 1] || []).map(z => `<button type="button" data-ir="${z[4]}" aria-label="${esc(z[5])}" style="left:${z[0]}%;top:${z[1]}%;width:${z[2]}%;height:${z[3]}%"></button>`).join('');
+  $('#novPuntos').innerHTML = nv.slides.map((_, k) => `<button type="button" data-ir="${k + 1}" aria-label="Slide ${k + 1} de ${tot}"${k === novN ? ' aria-current="true"' : ''}></button>`).join('');
+  $('#novCuenta').textContent = (novN + 1) + ' de ' + tot;
+  $('#novAtras').disabled = novN === 0; $('#novSig').textContent = novN === tot - 1 ? 'Listo' : 'Siguiente';
+  $('#novIndice').hidden = !nv.indice || novN + 1 <= nv.indice;
+}
+function abrirNovedad(nv, i) { novAbierta = nv; $('#dlgNovTitulo').textContent = nv.nombre; novIr(i || 0); if (!$('#dlgNov').open) $('#dlgNov').showModal(); $('#novSig').focus(); }
+function abrirListaNovedades() {
+  $('#novLista').innerHTML = NOVEDADES.map((nv, k) => `<div class="nov-item"><img alt="" data-k="${k}"><div><b>${esc(nv.nombre)}</b><span>${esc(nv.fecha)}, ${nv.slides.length} slides</span></div><button type="button" class="btn btn-ink" data-ver="${k}" aria-label="Ver ${esc(nv.nombre)}">Ver</button></div>`).join('');
+  $$('#novLista img').forEach(im => novImagen(im, NOVEDADES[+im.dataset.k], 0));
+  $$('#novLista [data-ver]').forEach(b => b.addEventListener('click', () => { $('#dlgNovLista').close(); abrirNovedad(NOVEDADES[+b.dataset.ver]); }));
+  $('#dlgNovLista').showModal();
+}
+function cablearNovedades() {
+  $('#btnNov').addEventListener('click', abrirListaNovedades);
+  $('#novCerrar').addEventListener('click', () => $('#dlgNov').close()); $('#novListaCerrar').addEventListener('click', () => $('#dlgNovLista').close());
+  $('#novAtras').addEventListener('click', () => novIr(novN - 1));
+  $('#novSig').addEventListener('click', () => novN === novAbierta.slides.length - 1 ? $('#dlgNov').close() : novIr(novN + 1));
+  $('#novIndice').addEventListener('click', () => novIr(novAbierta.indice - 1));
+  $('#dlgNov').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) novIr(+b.dataset.ir - 1); });
+  document.addEventListener('keydown', e => { if (!$('#dlgNov').open) return; if (e.key === 'ArrowRight' && novN < novAbierta.slides.length - 1) novIr(novN + 1); else if (e.key === 'ArrowLeft') novIr(novN - 1); });
+}
+// Si todavía está preguntando quién va a trabajar, espera a que cierre esa ventana
+function mostrarNovedadUnaVez() {
+  const nv = NOVEDADES[0]; if (!nv) return;
+  let vista = ''; try { vista = localStorage.getItem(NOV_CLAVE) || ''; } catch (e) {}
+  if (vista === nv.id) return;
+  const abrir = () => {
+    const otra = document.querySelector('dialog[open]'); if (otra) { otra.addEventListener('close', () => setTimeout(abrir, 150), { once: true }); return; }
+    try { localStorage.setItem(NOV_CLAVE, nv.id); } catch (e) {}
+    abrirNovedad(nv);
+  };
+  abrir();
+}
+/*FIN NOVEDADES*/
 
 /* ---------- tabs & toast ---------- */
 function showTab(which) {
@@ -7350,7 +7468,7 @@ function openMenu(anchor, items) {
   }
   document.body.appendChild(m);
   const r = anchor.getBoundingClientRect();
-  m.style.top = (r.bottom + 8) + 'px';
+  m.style.top = (r.bottom + window.scrollY + 8) + 'px';
   m.style.left = Math.max(8, Math.min(r.left, window.innerWidth - m.offsetWidth - 8)) + 'px';
   openMenuEl = m;
   setTimeout(() => document.addEventListener('pointerdown', onDocDown), 0);
@@ -7364,7 +7482,7 @@ function toast(msg) {
 
 /* ---------- wiring ---------- */
 async function openMatrixFile(f) {
-  try { await loadMatrixFile(f); toast(`Cargaste ${state.rows.length} piezas de ${f.name}.`); }
+  try { toast(await loadMatrixFile(f)); }
   catch (e) { toast(e.message || 'No pude leer ese archivo.'); }
 }
 function wire() {
@@ -7396,11 +7514,14 @@ function wire() {
   $('#fileMx').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await openMatrixFile(f); });
   $('#btnPptx').addEventListener('click', () => $('#filePptx').click());
   $('#filePptx').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) await procesarPptx(f); });
+  $('#btnBlanco').addEventListener('click', e => openMenu(e.currentTarget, [{ label: 'De precios desde', run: () => descargarExcelEnBlanco('desde') }, { label: 'De autoliquidables', run: () => descargarExcelEnBlanco('autoliquidable') }, { note: 'Úsalo si no tienes diapositivas. Trae otra hoja que explica cómo llenarlo.' }]));
   $('#btnPasteMx').addEventListener('click', () => { $('#pasteBox').hidden = false; $('#pasteArea').focus(); });
   $('#btnCancelPaste').addEventListener('click', () => { $('#pasteBox').hidden = true; });
   $('#btnUsePaste').addEventListener('click', () => {
     try {
-      setMatrix(buildRows(parseDelimited($('#pasteArea').value)), 'filas pegadas', false);
+      const pegado = parseDelimited($('#pasteArea').value), pe = leerEspeciales(pegado);
+      if (pe && pe.length) { toast(sumarEspeciales(pe, 'las filas pegadas')); $('#pasteBox').hidden = true; $('#pasteArea').value = ''; return; }
+      setMatrix(buildRows(pegado), 'filas pegadas', false);
       $('#pasteBox').hidden = true; $('#pasteArea').value = '';
       toast(`Cargaste ${state.rows.length} productos.`);
     } catch (e) { toast(e.message); }
@@ -7433,6 +7554,7 @@ function wire() {
   $('#btnAddCarrusel').addEventListener('click', () => addField('carrusel'));
   $('#btnAddGaleria').addEventListener('click', () => addField('galeria'));
   cablearEspeciales();
+  cablearNovedades();
   $('#btnGenerate').addEventListener('click', async () => { await generate(); guardarAl('descarga'); });
   $('#btnMail').addEventListener('click', crearMailing);
   $('#btnMailClear').addEventListener('click', limpiarMailPicks);
@@ -7558,7 +7680,7 @@ async function init() {
   finally { cargandoEjemplo = false; }
   if (typeof XLSX === 'undefined' || typeof JSZip === 'undefined') toast('Algo salió mal al cargar la herramienta. Recarga la página.');
 }
-init();
+init().then(mostrarNovedadUnaVez);
 })();
 </script>
 </body>

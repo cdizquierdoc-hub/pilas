@@ -11,7 +11,7 @@ La copia suelta no cambia: esa sigue llevando todo adentro y anda sin internet.
 De paso sella la fecha de compilación, que se ve en el encabezado: así se sabe de un
 vistazo si lo que está abierto en el navegador es lo último o una copia en caché.
 """
-import base64, datetime, io, os, sys, zoneinfo
+import base64, datetime, io, json, os, sys, zoneinfo
 
 FUENTE = '/mnt/user-data/outputs/generador-piezas-promo.html'
 DESTINO = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/pilas'
@@ -41,6 +41,16 @@ os.makedirs(DESTINO, exist_ok=True)
 io.open(os.path.join(DESTINO, 'fotos.zip'), 'wb').write(zip_bytes)
 
 liviano = s[:i] + s[j:]
+# Las imágenes de "Novedades" también viajan aparte: en el sitio son archivos sueltos
+NOV = 'const NOVEDADES_IMG = '
+a = liviano.index(NOV) + len(NOV)
+b = liviano.index(';\n', a)
+for ruta, datos in json.loads(liviano[a:b]).items():
+    assert ruta.startswith('novedades/') and '..' not in ruta
+    f = os.path.join(DESTINO, ruta)
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    io.open(f, 'wb').write(base64.b64decode(datos))
+liviano = liviano[:a] + '{}' + liviano[b:]
 io.open(os.path.join(DESTINO, 'index.html'), 'w', encoding='utf-8').write(liviano)
 
 mb = lambda n: n / 1048576
