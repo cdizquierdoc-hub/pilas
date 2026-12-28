@@ -176,6 +176,70 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nov-item b{display:block;font-size:16.5px;line-height:1.25}.nov-item span{color:var(--ink-2);font-size:13.5px}
 @media (min-width:1100px) and (max-width:1500px){.topbar{gap:8px 12px;padding:10px 16px}.topbar .quick{gap:5px}.topbar .chipbtn{padding:5px 9px;font-size:12.5px}.topbar .tab{padding:7px 10px;font-size:14px}}
 @media (max-width:640px){#novPuntos{display:none}.nov-item{grid-template-columns:96px 1fr auto;gap:10px}.nov-item img{width:96px}}
+.ayuda{margin-left:auto;align-self:center;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--brand);font:700 14px/1 "REM",Arial,sans-serif;cursor:pointer}
+.ayuda:hover{border-color:var(--brand)}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 9px}
+.opciones .btn{padding:11px 8px}.ancho{width:100%;padding:11px}
+.enlaces{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 4px}.enlaces .link{font-size:13.5px;font-weight:500}
+#stepTpl .enlaces{margin-top:9px}
+#stepMx .status{margin:9px 0 0}
+.mas{margin-top:9px;font-size:13.5px}.mas summary{cursor:pointer;color:var(--ink-2);width:max-content}.mas .include{margin-top:9px;align-items:flex-start}.mas .include input{margin-top:3px}
+#cadenaCampo{margin:13px 0 10px}
+.guia{display:flex;gap:8px;align-items:center}
+.topbar #btnMan{background:#fff;color:#3D2A63;border-color:#fff;font-weight:700}
+.topbar #btnNov{background:rgba(255,255,255,.13);font-weight:700}
+.topbar #btnNov.nuevas{background:#FFC83D;border-color:#FFC83D;color:#2B1D47;box-shadow:0 0 0 3px rgba(255,200,61,.28)}
+.campana{width:17px;height:17px;fill:currentColor;transform-origin:50% 12%;overflow:visible}
+.badajo{transform-origin:50% 40%}
+.nuevas .campana{animation:campanear 1.5s ease-in-out infinite}
+.nuevas .badajo{animation:badajear 1.5s ease-in-out infinite}
+@keyframes campanear{0%,62%,100%{transform:rotate(0)}8%{transform:rotate(20deg)}18%{transform:rotate(-18deg)}28%{transform:rotate(14deg)}38%{transform:rotate(-10deg)}50%{transform:rotate(5deg)}}
+@keyframes badajear{0%,62%,100%{transform:translateX(0)}8%{transform:translateX(-2px)}18%{transform:translateX(2px)}28%{transform:translateX(-1.5px)}38%{transform:translateX(1px)}}
+.topbar #btnNov b{background:#D92B1C;color:#fff;border-radius:99px;min-width:18px;padding:3px 5px;font-size:11.5px;line-height:1;text-align:center}
+.topbar #btnNov b[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.nuevas .campana,.nuevas .badajo{animation-duration:3.5s}}
+.nov-item.nueva{border-color:#E0A100;background:color-mix(in srgb,#FFC83D 14%,var(--surface))}
+.nov-item .chip{margin-left:8px;background:#FFC83D;color:#2B1D47;font-size:11.5px;vertical-align:2px}
+#dlgMan{width:min(1040px,95vw);max-width:none;height:min(780px,90vh);overflow:hidden}
+#dlgMan[open]{display:flex;flex-direction:column}
+#dlgMan .dlg-head{border-bottom:1px solid var(--line)}
+#manBusca{flex:1;max-width:360px;margin-left:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);padding:9px 12px;font-size:14.5px}
+.man{flex:1;min-height:0;display:grid;grid-template-columns:210px 1fr}
+#manNav{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+#manNav button{text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:600;color:var(--ink-2)}
+#manNav button:hover{background:var(--surface-2)}
+#manNav button[aria-current]{background:var(--brand);color:#fff}
+#manCuerpo{overflow:auto;padding:20px 26px 34px;overscroll-behavior:contain;outline:none}
+#manCuerpo h4{font:700 23px/1.2 "REM",Arial,sans-serif;margin:0 0 14px}
+#manCuerpo h4:not(:first-child){margin-top:30px}
+#manCuerpo details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surface)}
+#manCuerpo summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:16px}
+#manCuerpo details[open] summary{color:var(--brand)}
+#manCuerpo details>div{padding:0 16px 16px 16px;font-size:15.5px;line-height:1.5}
+#manCuerpo p{margin:0 0 10px}#manCuerpo p:last-child{margin-bottom:0}
+#manCuerpo ol{list-style:none;counter-reset:n;margin:0 0 12px;padding:0;display:grid;gap:9px}
+#manCuerpo ol>li{counter-increment:n;position:relative;padding-left:38px;min-height:27px}
+#manCuerpo ol>li::before{content:counter(n);position:absolute;left:0;top:-1px;width:27px;height:27px;border-radius:50%;background:#FF453C;color:#fff;font:700 14.5px/27px "REM",Arial,sans-serif;text-align:center}
+#manCuerpo .ojo{background:color-mix(in srgb,#FFC83D 22%,var(--surface));border-radius:8px;padding:10px 13px}
+#manCuerpo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:4px 0 14px}
+#manCuerpo .hoja{overflow:auto;margin:0 0 12px}#manCuerpo table{border-collapse:collapse;font-size:13.5px}#manCuerpo th{background:#1F7A4D;color:#fff;text-align:left}#manCuerpo th,#manCuerpo td{border:1px solid var(--line);padding:7px 10px}
+.man-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.man-pasos button{text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:18px 16px;cursor:pointer;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.man-pasos button:hover{border-color:var(--brand)}
+.man-pasos i{display:block;font:800 30px/1 "REM",Arial,sans-serif;color:#FF453C;margin-bottom:10px}.man-pasos b{display:block;font:700 18px/1.2 "REM",Arial,sans-serif;color:var(--ink);margin-bottom:5px}
+@media (max-width:1560px){.topbar .brand{flex:1 1 0;min-width:0}.topbar .brand h1{font-size:0}.topbar .ver{font-size:10px}}
+@media (max-width:760px){.quick,.guia{flex-wrap:wrap}.tabs{flex-wrap:wrap}
+.man{grid-template-columns:1fr;grid-template-rows:auto 1fr}#manNav{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:8px}#manNav button{white-space:nowrap;padding:8px 10px}.man-pasos{grid-template-columns:1fr}#manCuerpo{padding:16px}}
+/* Cada lado con su propia barra: el panel baja y sube sin mover las piezas */
+@media (min-width:981px){
+  .gen:not([hidden]){height:calc(100vh - var(--cab,66px));padding:0;gap:0;align-items:stretch;grid-template-columns:minmax(320px,392px) 1fr;grid-template-rows:minmax(0,1fr);overflow:hidden}
+  .rail{position:static;overflow-y:scroll;overscroll-behavior:contain;padding:18px 10px 24px 20px;border-right:1px solid var(--line)}
+  .rail>*{flex:none}
+  .board{overflow-y:scroll;overscroll-behavior:contain;padding:20px 24px 40px}
+  .rail::-webkit-scrollbar,.board::-webkit-scrollbar,#manCuerpo::-webkit-scrollbar{width:11px}
+  .rail::-webkit-scrollbar-thumb,.board::-webkit-scrollbar-thumb,#manCuerpo::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--brand) 42%,var(--surface));border-radius:99px;border:2.5px solid var(--bg)}
+  .rail::-webkit-scrollbar-thumb:hover,.board::-webkit-scrollbar-thumb:hover{background:var(--brand)}
+}
 #dlgEspCampos{padding:6px 18px;width:min(520px,88vw);max-height:65vh;overflow:auto}
 
 .menu{max-width:min(400px,92vw)}
@@ -361,16 +425,18 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
   <img class="brand-logo" src="data:image/png;base64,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" alt="PILAS">
   <div class="brand">
     <h1>Plataforma Inteligente de Lotes de Artes Semanales</h1>
-    <p>Plantilla de diseño + matriz de negocios = piezas listas para publicar.</p>
   </div>
   <div class="quick">
     <button class="chipbtn" id="btnPhotos" aria-haspopup="true">Fotos <b id="cntPhotos">0</b></button>
     <button class="chipbtn" id="btnLogos" aria-haspopup="true">Logos <b id="cntLogos">0</b></button>
-    <button class="chipbtn" id="btnGuardarHist" title="Guarda lo que llevas: plantillas, matriz, correcciones y fotos">Guardar en historial</button>
+    <button class="chipbtn" id="btnGuardarHist" title="Guarda lo que llevas en tu historial">Guardar</button>
     <button class="chipbtn" id="btnHist" title="Lo que has armado antes">Historial <b id="cntHist">0</b></button>
-    <button class="chipbtn" id="btnNov" title="Qué cambió en cada actualización y cómo se usa">Novedades</button>
     <button class="chipbtn" id="btnUsuario" title="Cambiar de persona">👤 <b id="nomUsuario">—</b></button>
     <span class="ver" id="verApp" title="Cuándo se armó esta versión"></span>
+  </div>
+  <div class="guia">
+    <button class="chipbtn" id="btnMan" title="Cómo se usa PILAS, paso a paso">Manual</button>
+    <button class="chipbtn" id="btnNov" title="Qué cambió en PILAS"><svg class="campana" viewBox="0 0 24 24" aria-hidden="true"><path class="cuerpo" d="M12 2.6a1.5 1.5 0 0 0-1.5 1.5v.6A6 6 0 0 0 6 10.5v4L4.3 17a.8.8 0 0 0 .7 1.2h14a.8.8 0 0 0 .7-1.2L18 14.5v-4a6 6 0 0 0-4.5-5.8v-.6A1.5 1.5 0 0 0 12 2.6z"/><path class="badajo" d="M9.7 19.4a2.4 2.4 0 0 0 4.6 0z"/></svg><span>Novedades</span><b id="novCnt" hidden></b></button>
   </div>
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button class="tab" role="tab" id="tabGen" aria-selected="true" aria-controls="viewGen">Generar piezas</button>
@@ -382,10 +448,31 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
 <main>
   <section id="viewGen" class="gen" role="tabpanel" aria-labelledby="tabGen">
     <aside class="rail">
+      <div class="step" id="stepMx">
+        <div class="step-head"><span class="step-n">1</span><h2>Sube tus promociones</h2><button class="ayuda" type="button" data-man="entrar" title="Ver cómo se hace" aria-label="Ver cómo se hace">?</button></div>
+        <div class="opciones">
+          <button class="btn btn-ink" id="btnPptx">Subir diapositivas</button>
+          <button class="btn btn-ink" id="btnOpenMx">Subir Excel</button>
+        </div>
+        <div class="enlaces"><button class="link" id="btnPasteMx">Pegar desde Excel</button><button class="link" id="btnBlanco">Excel en blanco</button></div>
+        <div class="paste" id="pasteBox" hidden>
+          <textarea id="pasteArea" placeholder="Copia en Excel las filas con sus encabezados y pégalas aquí"></textarea>
+          <div class="row-actions">
+            <button class="btn btn-ink" id="btnUsePaste">Usar estas filas</button>
+            <button class="link" id="btnCancelPaste">Cancelar</button>
+          </div>
+        </div>
+        <p class="status" id="pptxStatus" aria-live="polite" hidden></p>
+        <p class="status" id="mxStatus">Todavía no hay matriz.</p>
+        <details class="mas"><summary>Más opciones</summary>
+          <label class="include"><input type="checkbox" id="pptxOcr"> Leer el texto de las láminas que son fotos (más lento)</label>
+          <label class="include"><input type="checkbox" id="autoText" checked> Corregir mayúsculas en nombres y regalos</label>
+        </details>
+      </div>
+
       <div class="step" id="stepTpl">
-        <div class="step-head"><span class="step-n">1</span><h2>Plantillas de la campaña</h2></div>
-        <p class="step-help">Primero carga las plantillas que te pasa diseño. Vienen en un <b>.zip</b> por cadena, o sueltas en archivos <b>.json</b>. Las que falten se reemplazan por otra: nada se queda sin pieza.</p>
-        <label class="field" style="margin:0 0 12px"><span>Cadena</span>
+        <div class="step-head"><span class="step-n">2</span><h2>Carga las plantillas</h2><button class="ayuda" type="button" data-man="plantillas" title="Ver cómo se hace" aria-label="Ver cómo se hace">?</button></div>
+        <label class="field" id="cadenaCampo"><span>Cadena</span>
           <select id="cadenaSel">
             <option value="">Sin especificar</option>
             <option value="CRECOS">Crecos</option>
@@ -398,12 +485,8 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
             <option value="OTRA">Otra</option>
           </select>
         </label>
-        <div class="row-actions" style="margin-bottom:12px">
-          <button class="btn btn-ink" id="btnOpenTpl">Cargar plantillas</button>
-          <button class="btn" id="btnPasteTpl">Pegar plantilla</button>
-          <button class="link" id="btnDemoTpl">Usar las de ejemplo</button>
-        </div>
-        <p class="hint" style="margin-top:-4px">Sirve el <b>.zip</b> de la cadena con todo adentro, o uno o varios <b>.json</b> sueltos: la herramienta mira el archivo y lo pone en su sitio. Para cambiar solo una, también puedes arrastrarla a la ventana.</p>
+        <button class="btn btn-ink ancho" id="btnOpenTpl">Cargar plantillas (.zip)</button>
+        <div class="enlaces"><button class="link" id="btnPasteTpl">Pegar plantilla</button><button class="link" id="btnDemoTpl">Usar las de ejemplo</button></div>
         <div class="fmts" id="fmts">
           <details class="fmt" id="fmt_stories">
             <summary><b>Stories</b><span class="res" id="res_stories"></span></summary>
@@ -505,40 +588,12 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
             </div>
           </details>
         </div>
-        <p class="hint">Las promociones normales usan la plantilla de su <b>FORMA DE PAGO</b>; las filas marcadas <b>COMBO</b> usan la de combos y las piezas que juntan varias promociones usan la de mailing. Los <b>precios desde</b> y los <b>autoliquidables</b> tienen su propia plantilla y su propia hoja en el Excel. Cada formato — <b>Stories</b>, <b>TV Wall</b> y <b>Post</b> — tiene sus propias plantillas: carga las que uses y en cada pieza marcas en qué formatos la quieres. Si una plantilla cayó en el sitio equivocado, en "Editar plantilla" eliges el formato y la pieza y usas "Abrir una plantilla".</p>
-      </div>
-
-      <div class="step" id="stepMx">
-        <div class="step-head"><span class="step-n">2</span><h2>Matriz de precios</h2></div>
-        <p class="step-help">Ahora sube la matriz que te manda negocios, en Excel o pegándola desde la hoja. Revísala antes: lo que esté mal escrito ahí sale igual en la pieza.</p>
-        <p class="status" id="mxStatus">Todavía no hay matriz.</p>
-        <div class="row-actions">
-          <button class="btn" id="btnOpenMx">Subir Excel o CSV</button>
-          <button class="btn" id="btnPasteMx">Pegar desde Excel</button>
-          <button class="btn" id="btnBlanco">Excel en blanco</button>
-        </div>
-        <div class="paste" id="pasteBox" hidden>
-          <textarea id="pasteArea" placeholder="Copia en Excel las filas con sus encabezados y pégalas aquí"></textarea>
-          <div class="row-actions">
-            <button class="btn btn-ink" id="btnUsePaste">Usar estas filas</button>
-            <button class="link" id="btnCancelPaste">Cancelar</button>
-          </div>
-        </div>
-        <div class="row-actions" style="margin-top:10px">
-          <button class="btn btn-ink" id="btnPptx">Sube tus diapositivas y descarga la matriz</button>
-        </div>
-        <label class="include" style="margin-top:8px"><input type="checkbox" id="pptxOcr"> Leer también el texto dentro de las imágenes (más lento, la primera vez descarga 10 MB)</label>
-        <p class="status" id="pptxStatus" aria-live="polite" hidden style="margin:8px 0 0"></p>
-        <p class="hint">Lee un PowerPoint (.pptx) de promociones y arma la matriz en Excel con las columnas de siempre, más la diapositiva de origen y las observaciones. Lo que no esté impreso en la lámina queda marcado como pendiente de confirmar.</p>
-        <label class="include" style="margin-top:12px"><input type="checkbox" id="autoText" checked> Escribir nombres, fechas y regalos en formato comercial</label>
-        <p class="hint">Necesita al menos <b>MODELO</b>, <b>FORMA DE PAGO</b> y el precio o la cuota. Si una fila trae <b>CUOTA SEMANAL</b>, se usa esa; si está vacía, se usa la <b>CUOTA</b> mensual.</p>
       </div>
 
       <div class="step" id="stepGo">
-        <div class="step-head"><span class="step-n">3</span><h2>Descargar las piezas</h2></div>
-        <p class="step-help">Revisa las miniaturas de la derecha: cada una avisa si le falta la foto, el logo o el precio. Corrige lo que haga falta y descarga todo en un ZIP.</p>
-        <label class="field" style="margin-top:10px"><span>Formato</span>
-          <select id="fmtSel"><option value="png">PNG, mejor calidad</option><option value="jpg">JPG, más liviano para WhatsApp</option></select>
+        <div class="step-head"><span class="step-n">3</span><h2>Descarga</h2><button class="ayuda" type="button" data-man="descargar" title="Ver cómo se hace" aria-label="Ver cómo se hace">?</button></div>
+        <label class="field" style="margin-top:12px"><span>Imágenes en</span>
+          <select id="fmtSel"><option value="png">PNG, mejor calidad</option><option value="jpg">JPG, para WhatsApp</option></select>
         </label>
         <button class="btn-tag" id="btnGenerate" disabled><span id="btnGenerateLabel">Descargar piezas</span></button>
         <p class="status" id="goStatus" aria-live="polite" style="margin-bottom:0"></p>
@@ -553,10 +608,10 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
         <p class="hint" id="dlHint" hidden></p>
       </div>
       <div class="tool-card">
-        <div class="tool-txt"><b>TV Wall Studio</b><span>Pon el reel de tu página en el TV wall.</span></div>
+        <div class="tool-txt"><b>TV Wall Studio</b></div>
         <button class="btn btn-ink" id="btnTvWall" type="button">Abrir</button>
       </div>
-      <p class="privacy">La matriz y las fotos se procesan dentro de tu navegador. No se suben a ningún servidor.</p>
+      <p class="privacy">Todo se queda en tu navegador. Nada se sube a internet.</p>
     </aside>
 
     <div class="board">
@@ -571,11 +626,12 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
         <button class="btn btn-ink" type="button" id="btnMail">Armar la pieza de mailing</button>
         <button class="link" type="button" id="btnMailClear">Quitar la selección</button>
       </div>
-      <div class="banner" id="demoBanner" hidden>Estás viendo la matriz de ejemplo. Sube la tuya en el paso 2 para reemplazarla.</div>
+      <div class="banner" id="tplBanner" hidden>Estás viendo plantillas de ejemplo. Carga las de tu cadena en el <b>paso 2</b>.</div>
+      <div class="banner" id="demoBanner" hidden>Estás viendo la matriz de ejemplo. Sube la tuya en el paso 1 para reemplazarla.</div>
       <div class="pieces" id="pieces"></div>
       <div class="empty" id="noMatch" hidden><p>Ninguna pieza coincide con ese filtro.</p></div>
       <div class="empty" id="empty" hidden>
-        <p>Sube la matriz en el paso 2 y aquí verás cada pieza antes de descargarla.</p>
+        <p>Sube tus promociones en el paso 1 y aquí verás cada pieza antes de descargarla.</p>
         <button class="btn" id="btnDemoMx">Ver con la matriz de ejemplo</button>
       </div>
     </div>
@@ -723,9 +779,14 @@ dialog::backdrop{background:rgba(8,14,28,.62)}
   <div class="nov-marco"><img id="novImg" alt=""><div id="novZonas"></div></div>
   <div class="nov-pie"><div class="nov-izq"><div id="novPuntos"></div><span class="muted" id="novCuenta"></span></div><div class="row-actions"><button class="link" type="button" id="novOtras" hidden>Ver las anteriores</button><button class="link" type="button" id="novIndice" hidden>Ver los casos</button><button class="btn" type="button" id="novAtras">Atrás</button><button class="btn btn-ink" type="button" id="novSig">Siguiente</button></div></div>
 </dialog>
+<dialog id="dlgMan" aria-labelledby="dlgManT">
+  <div class="dlg-head"><h3 id="dlgManT">Manual de PILAS</h3><input type="search" id="manBusca" placeholder="Busca: foto, combo, fecha…" aria-label="Buscar en el manual"><button class="btn" type="button" id="manCerrar">Cerrar</button></div>
+  <div class="man"><nav id="manNav" aria-label="Partes del manual"></nav><div id="manCuerpo" tabindex="0"></div></div>
+</dialog>
 <dialog id="dlgNovLista" aria-labelledby="dlgNovListaT">
   <div class="dlg-head"><h3 id="dlgNovListaT">Historial de actualizaciones</h3><button class="btn" type="button" id="novListaCerrar">Cerrar</button></div>
   <div id="novLista"></div>
+  <div class="dlg-foot"><span></span><button class="link" type="button" id="novTodas">Marcar todo como visto</button></div>
 </dialog>
 <dialog id="dlgEsp" aria-labelledby="dlgEspTitle">
   <div class="dlg-head"><h3 id="dlgEspTitle">Precio desde</h3><button class="btn" type="button" id="dlgEspClose">Cerrar</button></div>
@@ -1490,7 +1551,7 @@ const ALIAS_FOTOS = {"PAPELREGALOROJCRE":"PAPELREGALOBLACRE","POSIBLACKBL-W":"PO
 // El banco sale de uno de dos lados: embebido aquí mismo (copia suelta, anda sin
 // internet) o de un fotos.zip al lado de la página (sitio web).
 const FOTOS_ARCHIVO = 'fotos.zip';
-const VERSION_APP = '28 dic 10:54';
+const VERSION_APP = '28 dic 11:42';
 // En el sitio las fotos van sueltas: { nombre: huella }. Se baja solo la que hace falta y queda guardada en el navegador
 const FOTOS_LISTA = {"10000347":"08fbf89e707d551b","10034382":"c5fead5be626317f","10035857":"c80608e70d6c34ba","100U7QG":"769af1c280fa2585","112408-W":"014299b1c2dc5066","115C7K":"115bdcba31db7fda","14-EK1003LA":"aca69931e40638d4","14-HY0050LA":"c573251848c310b9","15-FC0008LA":"8a4026ac8bc466e6","15-FC0043LA":"0cdbd0fb5c285b96","15-FC0070LA":"8855a439aea30bbe","15-FC0232LA":"3a80ad2184d62a8c","15-FC0250LA":"7ed7f02eac1703e1","15-FC0256LA":"eb7365d78abb5902","15-FC0275LA":"992f494b8fd60da1","15-FC0276LA":"4556dca21b2ab8fa","15-FC0279LA":"0324ec654f3a7b9b","15-FC0287LA":"7c2ca6fb8ad69812","15-FC0372LA":"744c3291cf1bdd4a","15-FD0331LA":"2791fe3a3baddf1b","15-FD0332LA":"b0e97ce05c448ed6","15-FD1258LA":"7e465ef5939cddb6","20006136":"371cc34588d05b94","30000582":"63e0573b454dcc59","30000915":"e0458639c94e45d3","30000998":"a765b197568c8349","30001152":"9cb0e28442a375df","30001668":"e5a96971a92d4c05","30001671":"016c40165dbcdf34","30001672":"1b7cc1e1a8bfb694","30001675":"a1520b05a57ec94a","30001676":"e20509cf75dedecf","30001678":"3eb805ce3455c7c2","30001681":"1b1e90351663975f","30001720":"f771585e3e630f93","30001764":"cdfc80b59762d785","30001768":"e618d0ece08d19e2","30001778":"2a49179e5b49f052","30001780":"461e7290ac2ab890","30001781":"0e6a242159157fcb","32GFS-FISDB":"59e88a041c3809bc","32HDRC":"daeb1a6e61fad6fb","32LR650BPSA":"01c686b6942ccb95","32S5K":"dde3cb3ff913a914","3CN0025":"df291b6891acc331","43FHDRC":"f0953bc867cb1728","43GFS-FISDB":"d821fd3de7d747e8","43S5K":"f263a6d6ad92c1ff","43UA7500PSA":"7866862362f8be32","50NANO80ASA":"b5d4b002bbb18c98","50P735":"a180c70e17997d52","50QNED73ASA":"ce74d6eb639ba0f9","50S5K":"fae481361616dd6e","50TBKHD":"577f42ef079b629c","50U6ESG":"61d78d7da6f3921b","50UA7500PSA":"fcc91de1b83c7cf1","50V6C":"b3372b66f0b09fd5","53HSRBL":"b9e664fce3fc07be","55C6K-B":"ec98c251410a252f","55NANO80ASA":"d554adef3aae4163","55NU855BPSA":"d85b76db08926c1d","55P6K":"6104aec9db3788cf","55Q7Q":"3f13b32c9932cf43","55QD68":"1edef58df9a1f3ba","55TISG4FQLED":"6fd70b0fa9ad9c5a","55U6ESG":"c5d8691009f4ed2b","55UA7500PSA":"d61eea81a23cafd0","58Q6QV":"d62b67850c7975c7","58TIKGF2GQLED":"6a8c710182ea4755","60Ua8500Psa":"e5a24c2b51452874","65C6K-B":"5984c57b677533e1","65NANO80ASA":"85e648a77b6e6c18","65P6K":"e95c9c460591b5eb","65Q7QG":"c37cd2ce3591eaf6","65QNED73ASA":"13e742d3af7e5635","65U6ESG":"373118788960d4c8","65UA7500PSA":"aec702ba00ef4e3a","65UA8550PSA":"a3f0905ec7d02804","75C6K":"68710b1413c553ef","75NANO80ASA":"ad156c6ea88d3202","75NU855BPSA":"d85b76db08926c1d","75P7K":"93224e6c6bc0d1ee","75Q7QG":"e6545e7a4c0ffc0c","75QD68":"8e0fbc050528c4b7","75QD68SG":"1f8271d84930d222","75QNED70ASA":"ef158f438f52e905","75U6ESG":"6db5715abc71ce2e","75UHDRC":"f1dff0d8cdf9391e","7862122935423-W":"77c1693df39119d5","7MWED1900EW":"a08723bf02eb45fd","7MWED22TLRW":"b191b074e102f625","7MWGD1900EW":"b68df62898ac2b05","7MWGD22TLRW":"9d89b4f5b551f293","7MWGD26TLRW":"529451ed7919921c","7MWGD26TURW":"890538d3c4d18b38","7MWGT4027HW":"f0b5dda5fcd3cfdd","7MWTW1904LM":"d23d204ba13b52c9","7PHS001":"75ffde672c670476","82XB00BVLM":"89bf9f6a48a35595","82XQ00RBLM":"081bed60594ceab8","82YU00X7LM":"3b6390f3f944d2dc","83GW005JLD":"89397d65b4b36bb5","83GW005MLD":"c2e4d05719dbb96e","85P8K":"213981280d20d40f","85QD68":"a7caf0a0ac8633fb","85U6ESG":"d9bc9dc67b2ac90e","85U6SG":"c02e3a461f48bc81","86UA8500PSA":"8a95fbbbb981d581","8MWTW2054WRM":"e0c8620ba7ef1373","8MWTW2254WRM":"ae382b484c64e461","8MWTW2654WRM":"c40e77f9bc7568e3","8MWTWLA41WJG":"8c0dfc4c080bcb35","AC100-20ARL":"b24f798bbc50cc18","AC120-19AR":"8f153c4b7736b859","ACEITE GRATIS TODO EL AÑO":"365d3e99fad599e2","ACEITE":"a0d27379c3ca21ba","AMR-936150W":"22b6df050ce5827e","AP-15T-Q12-512":"e0590bfd1ac76d07","AP-N15P-F8-256":"f2e0342d1c61ebaa","AP-X7-Q8-256":"6d7e7479c2d0dbba","B415":"6bb2ccd69a9ff0af","B515":"bb4d5d13bc3b3b0d","BAJ-100CT-VT":"bb8b7327af0a9093","BAJ-100PLAT-QT":"b564b6bd255dc9aa","BILBAO":"8f353e19777f6fa1","BLST4126R-013":"f9b8e59ea0d904ce","BLST4655-013":"8f1d7a26806c98fa","BLSTBESTE-013":"bba9e911943b5678","BLSTKAG-BRD-013":"98447b87f53b7bc7","BLSTKAG-RRD-013":"dcb4cb865cd1b4a5","BLSTXPG-BW-013":"608e96927b0ce681","BOUNCE":"af3278a817861747","BQ1862":"c2178874f9245d06","BQ5335":"52efbdc6db51d7e7","BQ5580":"89e14785df50b202","BVSTDC4403-013":"18e7dc5f1615bde4","BVSTDC4404-013":"86930b43155ff84f","BVSTDCS121B-013":"b129f2bf27ae384f","BVSTDCS12B-013":"9f0c404b122cc534","C-RP5E-P-160":"10c261151fc6e349","CASCO":"eb11824fbbc73522","CE250":"69e4507ae65d8c9a","CEW180-W":"cc01fd7ac957449b","CILINDRO-15":"5bcd280f4d791d95","CKSTAF11MCDDF-013":"9cbdeb8f3f854bcc","CKSTAF60WMDF-013":"71fa34f1c6fa18f5","CKSTRC10DFSKE-013":"a8395dc34fb1c8fb","CKSTRC7030S-013":"a66f14b4a5201d8b","CKSTSM400-013":"4e6911d4375e6650","CVI-520":"cc64000ba735c23d","DF50MV2S6W":"5f8d3b71ab93e83c","DF50WV2S6W":"655db4984e5cb9e5","DF74VFXS6B":"4c261fa235b2617a","DIG-SB-BAR10":"110d3e4e1d27c52c","DIG-SB-BAR30":"ac4f48707d5aee2c","DIG-SB-MAX160":"a15e8b40168aed3a","DIG-SB-MAX60":"920aa2a66cfdd2b3","DIG2-32HD":"6b8f94953cf1ba52","DIG32-HLE02":"26a91251d1750392","DIG43-FLE01":"e7277673feae7305","DIG43-FLE03":"145e2ee034a8741a","DIG43-ULE02":"3d6aea7d063b2ccb","DIG55-UQLE02":"79e22e6564b05b36","DIG75-ULE02":"e0e89b2fbddf04a9","DK-150DK9-QV-W":"fb9e59dca72d9ef7","DK-150DKS-QV-W":"c08d82b2323209b1","DK-150DKS-VV-W":"cb911b120f57e7ea","DK-200BROSS-FV-W":"d8f3554ae77859b1","DK-200BROSS-QV-W":"11a72ddbde22c689","DK150-S":"7ba8dadf75fc6b77","DT25MTGK":"ade67fe9e6749b0c","DT25WTGK":"eb897962d60bb7b6","DT3EWTX":"006fa032441d2167","DT73EGTX":"97f6907209e46be7","DT73EWTX":"57c7a3bff8434c02","DU-15C-F8-256":"15623d4cd2ef1391","DU-15C-Q8-256":"00c4083a9ff5e3b3","DU-600E-D8-256":"8aa99351a4ad0b71","DU-600E-G8-256":"cb20fee1c77635c5","DU-600ELIT-G8-256":"0f38d00a495dbf50","DU-600ELIT-P8-256":"d6ae218d2f41515b","DU-600ELIT-Q8-256":"9cc05c3a403fc5cc","DU-A7PRO-F4-128":"07ba846e39de2954","DU-A7PRO-Q4-128":"9484eeda43003318","DU-G56-F8-256":"ae50c3bbc324da96","DU-G67-E8-256":"0d199000c2268ae9","DU-G67-G8-256":"ea121081db5fb4a1","DU-HOT70-D4-256":"f6cba6b407e3acec","DU-HOT70-G4-256":"236ddd2da757a34d","DU-HOT70-Q4-256":"480369b2f2d14bba","DU-MA8LIT-E8-256":"54d238c9af1b5e1b","DU-MA8LIT-L8-256":"2e5eeaa1cc965f04","DU-MA8LIT-Q8-256":"e3c741deba7b54bb","DU-N15P-F8-256":"3053c6ad10019b14","DU-N17-G6-256":"2935e36801617e87","DU-N17-Q6-256":"8c20f524fed91c5f","DU-NT60PRO-G8-256":"eebe904c6c25b44c","DU-R17-F4-256":"dcf3a9988e0539b6","DU-R17-Q4-256":"cb76c3b7606c5755","DU-SMART20-F4-256":"c90251c0142bc648","DU-SMART20-Q4-256":"4616c5180e9c04e3","DU-T10-P4-128":"f17acf370ccdf375","DU-X5D-Q4-128":"d7ba22d5d2d1c4b8","DU-X6E-D4-256":"15a438ccc6975932","DU-X6E-Q4-256":"c2059ff7e70fe858","DU-X7E-L6-256":"4a2918895ce964b3","DU-X8D-F8-256":"978182207aab3d2d","DU-X8D-G8-256":"a3ce5e14ea8aa98f","DUBLIN-SPAZIO":"6595a2d9876d49c7","DV11FG60BVBEED":"287dab31fe2a4c4c","DV22A3200PW_AP":"65f0b52f6267a4cc","DV22C6370PP_AP":"8fad893811a44d52","DV24A5370PV_AP":"f1dcbca1989b96f8","DV24A5370PW_AP":"f1dcbca1989b96f8","DV24A5370VW_AP":"291ca81829cf8e0d","DV24A5370W_AP":"291ca81829cf8e0d","DV24DG6000PV_AP":"e5caa13c2ea63377","DV24DG8000PVAP":"e5caa13c2ea63377","DW-32HDLEC26":"12caf5185fdb1252","DW-43FHLEC26":"807fc985e3f6996b","DW-43N1LEC26":"7bd3251c6e9ea6d8","DW-55N1LEC26":"e48a9d326214ea6e","DW-55N1QEC26":"159d2887a58c9e45","DW-65N1EC24-TV":"d27494ed1a409206","DW-65N1QEC26":"1f082631714067d6","DW-75N1QEC26":"5a476296e90e8c7a","DW-85MINIQDEC-26":"d429257422581d96","DY-150WORFOR-QV":"235dd661f2db05e1","DY-180CROSS-CV":"173fe9240222144d","DY-180CROSS-FV":"a8df56592c7b724c","DY-180CROSS-GV":"9e095e540251468f","DY-200EAGZ-GRV":"0c5f88de2d57fe8f","DY-200EAGZ-RV":"fd40a048ead98717","DY-200WKFRPR-FV-W":"2ef111133caf8594","DY-200WKFRPR-FV":"2ef111133caf8594","DY-200WKFRPR-GV-W":"1fd0536e743c62e4","DY-200WKFRPR-GV":"1fd0536e743c62e4","DY-200WNG-GRV-W":"6b46e89238f7e475","DY-250SCORP-QRV-W":"dee8d9ed7d16c049","DY-250SCORP-QV":"1d951ad69e6a8d5f","DY-250SCORP-VV-W":"1e553e97c17198a2","DY-250SCORP-VV":"bda5cfe52004d877","EM5130FX1":"6facf83662248200","EM6030SG0":"444dc71cd756417c","EM6030SG1":"3f070357494f5ff1","EM6040FN0":"000487a36c96801c","EM6060FX3":"7ded9bb940040475","EM7610SG0":"9e169f254843dba8","EM7620FX0":"11ef913d2a0081dc","EM7625FX0":"a765f6f35de71d5c","EM7630FX0":"d89fd9bfd683ee51","EM7640FX1":"0471affb9b336b01","EM7670FX1":"0c02a626af808eee","ERIKA":"d9fbac3e93192dad","ERT20A3Q6DS":"7a7dd205e35cb582","ERT30A3Q6DC":"e020ff2445e273f3","ES-2AGABROCKER-15":"99426f448962499a","ES-EPIC-PARTY-6":"f933e030a0a25cfc","ES-EPIC-RM08-FLED":"41adbb62b89dcd62","ES-EPIC-RM63":"e144ad1b82ea5b2c","ES-EPICPARTY-210":"86c0cfe712f20196","ES-EPICRM-15":"a1b4eafc07f3d924","ES-PATRIOT-215":"ca224ea5ff3eb311","ES-POWERMAX-8":"177a11e3458f995b","FERRARA-MAX":"fff373c84f0340d5","FPSTFP3322013":"ef2c3ee695414cd8","FPSTHB2615W-013":"97d5663f027ec7eb","FPSTJE320S-013":"59b548bba74f2d49","FPSTJU407W013":"77fe7f9061a595fb","FR-WH5L":"57d66ea3bdcca811","FS301-ELEC-W":"debda5ac2e4e91af","FS40-23MTBN":"73ff177ce53abe13","FZ10-21AR":"4d0552116edc5584","GALICIA-ZAFIRO-CR":"1d53c5945a9e2e46","GCSTBS3802-013":"8898d6f10a4e9a43","GCSTBS5002-013-2":"9cd3e15dccc5219a","GRAB":"8cb8b1750e406015","GRANADA-ZAFIRO-CR":"f1029910313ec725","GS51BPP":"f1dda713f677f0ab","HB-R-48L":"7b7b6854e454e72e","HW-LS50H_ZP":"361a2415892eaa69","ICS-125CTREVO-QNV":"c09e35431387a9ed","ICS-125CTREVO-QRV":"74b71bfa57b2099e","ICS-125S-MAX-QV":"f2ee2302660cf371","JBL-BOOMBOX4-N":"1d5a8af619a7c0e8","JBL-CHARGE6-N":"a23c88d128927ee5","JBL-CINEMA-SB510":"8639fa53636adc4b","JBL-FLIP7-A":"6ea4420e7688e8f8","JBL-FLIP7-N":"f86390756aed5fe7","JBL-GO5-A":"d23e1e0b1855511f","JBL-GO5-SQ":"62268ebcf548f17d","JBL-GRIP-A":"6e1069536687167e","JBL-GRIP-N":"9c5804ef285a150f","JBL-GRIP-P":"021cb517b3eb7590","JBL-GRIP-R":"9814d5a5f89c9e6c","JBL-GRIP-SQ":"44f9f98d9b2af415","JBL-PB-CLUB120-N":"36590e276a0f8502","JBL-PB-CLUB130-N":"6ec61d13a904b399","JBL-PB-CLUB520-N":"34b7ad16add8f6f0","JBL-PB-ENCESS2-N":"a964555932f38290","JBL-PB-STAGE320-N":"ecabb5fe6fc29ede","JBL-PB-ULTIMATE-N":"c89f7b0ba74caf30","JBL-XTREME5S-SQ":"65ce4207bfd6509e","JK162M":"83d642bf6a4cd08c","L1250":"3fe8c70c5cce534e","L1350":"33fdd12de90fb86b","L3350":"110a108006d13397","L415":"e0be2b35536d588d","LAVINNIA-PLUS":"c82b3176ae942444","LED-13F":"e311d12a6e05efd5","LED32RCA683GT":"0e36ee34e486cf77","LED43RCA683GT":"eb597aaa18cea044","LED50RCA684GT":"f2a02b5db4e2eedc","LED55RCA684GT":"2fa7aa3130af491e","LED65RCA684GT":"e64fda1979208a3b","LMDX1123HBAB0":"aeb664619f594d79","LMDX2224HBAB0":"27f973bde841eebe","LMDX3123HBAB0":"c4803eae69d29058","LMDX6124HBAB0":"1b17b27baab24cd8","LMDX8124HBAB0":"bf84dd30a4850bcc","LME1220WDGAB0":"44b4f8f786a9b949","LME7120WDGAB0":"1a74c2105f398fbc","LME9120WDGAB0":"2a45937b766a48c7","LRGL5843S":"c531b5335a6fb85b","LRGL5845S":"fe911ad42434d618","LRGZ5255S":"c500c77077865d21","LRI-13BLSA":"852bd9da357ba60c","LRI-15-BLSA":"94d996700e77d53c","M1-150GNE-QV-W":"42a5cf2a24263bb3","M1-150RUSH-FT-W":"388ebf33f8f281aa","M1-150RUSH-Q0T-W":"8e8074b5f63d36fd","M1-250TRIL-QT-W":"a4eae6852825224a","M12049":"004610e5fd9a05e7","M35801":"eccdd2a7b7116bd2","M71261":"b499f8dd9fed86cd","M71504":"e016e46d27f80d06","M71506":"b901b39627e2386a","M71508":"bfd9cfec221ac8e3","MA500W170_G-EC":"55336dd1bdbe75aa","MA500W220/G-EC":"53fe56786b94f47c","MA512W160_T-EC":"1f8a39ece7e61a8d","MA512W180_T-EC":"266e83549909f4a0","MARTINA01":"92d5a84193548970","MATRICULA":"d1821e6197c3af85","MDRF829FGE04EC2":"676739f382d12fd1","MDRT385MTF28EC2":"5db0a6a4a7abf74c","MDRT489MTF28EC2":"dad5af88fcc6d936","MFYN4LZ_A":"91c67cf925390174","MG6J4LZ_A":"c465434058c5d46d","MG6L4LZ_A":"2d2b313523106c5c","MILAN-ZAFIRO-CR":"f372866ecfb47f41","MIR-A17-Q8-256":"50d149c0df40c45d","MJRP4LZ_A":"82fe5343778f6679","MJXN4LZ_A":"362fec712bb67bd4","MJXP4LZ/A":"b0050da2d2df82d7","MJXQ4LZ_A":"8b561497c02158bc","MJXR4LZ_A":"a652b9bb42d5fbee","MOCHILA-HP":"4cccbc125bf0159e","MONACO-ZAFIRO-CR":"33125fe78ba7742f","MOT-EDG30N-M4-128":"f9c2ff64eebdaed8","MPPXA-08CRN8":"476b91e6d9a303ab","MRN65R95HXPXPA":"dcd18a33b69b6136","MRN75R95HXPXPA":"dcd18a33b69b6136","MRN85R95HXPXPA":"dcd18a33b69b6136","MS1596CIR":"ca0de970e4f10b8b","MSAF-11CDN8DB":"4ad8c33eed89cf8a","MSAF-18CDN8DB":"d17495a9ee29e7a2","MSAF-24CFN8DB":"46a7b172661930de","MSAG-12CFN8CE":"f6ec9fcf55e0ced9","MSAG12CRFN1-XS":"43407888122cfffa","MSAG16-12CFN8BD":"16274b06459a0372","MSAG16-18CFN8BD":"25a42b12ca8b1e4a","MSE480LMLSS0":"7aed62b1a4b20537","MSE480LPLSS0":"5f8e8b11a60ee571","MSE521QMLSS0":"6d2be3bbdcf66a7f","MSE565QMLSP0":"aeb91b0cd1de4eaf","MSEZ-12CDN8DJ":"e7d21d7d8dac2852","MSEZ-18CFN8DH":"41b4fe725fc8910b","MSL631LKLNG0":"8ecb07e89188376d","MT100W180/WG-EC":"0dca68552ea8fd6c","MX-ST50F_ZP":"c8bc032cb9767b08","MX-T70ZP-W":"6f61effb38527fb5","MYE73BE_A":"3e49a116e1e90b32","NIZA-ZAF-SM":"de6fff13b2e53527","NX52T7522LS_AP":"ae8a45d06d287b65","OLED65B5PSA":"94e556bad6f2ec56","OLED65G5PSA":"bf50b47f9f491028","OLED77C5PSA":"c7983299a97ffcbd","OLED83C5PSA":"22a1c19a6367bb11","Oled55B5Psa":"16a806d8f62c7ef3","PAPELREGALOBLACRE":"2f82b0cf5bb3ddca","PH-Q55GFU-FISDB":"ed51e95e9b5a0c81","PH-Q65GFU-FISDB":"d48fc318b11b1fd7","PH-Q75GFU-FISDB":"9549df31fee6daed","POSIBLACKBL":"2ce0a05afb77599d","POSIBLACKRD":"b6d0e7939cb21f7d","POSIFULLBK":"28a99835940f78ba","QLED75RCA684LN":"9a848788e9e39e19","QN100QN80FPXPA":"69d6e8d7750f6189","QN100QN80HPXPA":"b7c4da0b5386ac86","QN50QN90DAPXPA":"eb829b087eb7e146","QN55Q7FAAPCZE":"f250f12104303cf4","QN55S90DAPXPA-1":"fea53a8dc86815cd","QN65Q7FAAPCZE":"3f54e2d0ca9a2cfa","QN65QN90DAPXPA":"541ecb356c36f7b1","QN65S90DAEXPA-1":"bcd5450c82259739","QN65S90FAPXPA":"21884ea871e0bdcb","QN70Q65DAPXPA":"e2c5ecfbf4e919c4","QN75Q6FAAPXPA":"39a187776fd85908","QN77S85HAEXPA":"ee3dc9532bc234c3","QN77S90DAEXPA":"6c75c611df4cda55","QN77S90HAEXPA":"3ef308d37df392f9","QN83S90HAEXPA":"3ef308d37df392f9","QN85QN85FAPXPA":"c986773fca31bb75","RI-370-NE":"57295cdc76f77eaf","RI-375-ML-CR":"5b48aa299c02a22c","RI-405-ML-CR":"a5a2ee743e35e7cf","RI-405-NE":"b17bb5e5449e3ef3","RI-480-MF-CR":"c2ce1b27e7e9010c","RI-480-MF-Q-MT-NF":"b4a21f8245e72519","RI-480-NE":"918b0d2299c610dc","RI-575-MF-CR":"c8de619df52dbd29","RI-575":"e49d78888dd15237","RI-7568D-CR":"cf8a1c3d6fcd8ebd","RI-770CR":"c72cd08c271c9814","RLED-GLT32TPQ10":"c4d3967c458035b6","RLED-GLT43TPQ10":"3553eea28b6ec4d9","RLED-GLT50TPQ10":"241795c4d2f30831","RLED-GLT55TPQ10":"2fa5e95ed1ff4e9e","RLED-GLT65TPQ10":"82c5e92c54f09dd1","RLED-GLT65TPX9":"867f2ad2fbfd0bec","RLED-GLT75TPQ10":"3af61a77123bdd9e","RLED-GLT85TQF10":"8d3b6280acaaf40f","RMA244PJEC":"e5061c55ce09d7f5","RMA244PJEG":"390933febfb1b7ed","RMA264PHEU":"46a0533254e53efa","RMA264PYEU":"e87ca0a32e6de9e9","RMA313FXEU":"b72ff553aca40bd9","RMF0260XMXX3":"e6e52bf55637d84d","RMP415GEC":"46b114d2522b014b","RMP415HEU":"ce20cd837cd14afd","RMP415YEU":"3704dbd22f3a3fae","RMP470YEU":"fdbd8f6c91b0a33e","RNC5":"f9796088e3a3b787","RNC7":"688d5e03bc0940cf","RNC9":"5fdc97e1586b7a08","RS22A5561S9/ED":"3f3e8afa68d9e080","RS27T5561B1_ED":"4663a6dc251c686c","RS40H53WDTED":"bc0957f9896198dc","RS57DG4100M9ED":"96026bc3ce6c454b","RT14N6CDX":"3d70d1443dbfb892","RT53DG6220S9ED":"5f1334280dde8dc3","S20A":"e3310be642ca2498","S40T":"eaa45e2cb88aa63b","S60TR":"367bef3a334eddd3","S70TY":"fb167b775a8a2835","SELINE-24-2021":"99accbc41f670d42","SHM-150ARMY-GV-W":"671b669b42a77605","SHM-150ARMY-QT-W":"4f6f93e6c8fd4096","SHM-150ARMY-QV-W":"681ed3630179ded1","SHM-150ARMY-QVV-W":"48e5bf7155c6e62e","SHM-150JEDI-QV-W":"45652659b63dbdb5","SHM-150JEDI-VV-W":"ac6292eabc827080","SHM-300CHFST-QV-W":"b1b8ebac789d1670","SHN-120XY125-QV-W":"9913e6d70e5ba1ed","SHN-120XY125-VV-W":"03db7f012ce02108","SHN-12530A-QV":"3a155591434ad0f2","SHN-12530A-VV":"2d97fb5b360126a0","SHN-125XY3A-QT-W":"246f6000d9676d90","SHN-15015-QV":"99f287414b7e6ab2","SHN-15015-VV":"861550d95db56559","SHN-150ARMY-GV":"671b669b42a77605","SHN-150ARMY-QVV":"48e5bf7155c6e62e","SHN-150IRON-GRV-W":"77026fca5b87c462","SHN-150IRON-GRV":"024c59b4192012ac","SHN-150IRON-QVV-W":"c3b5e86ebb211a42","SHN-150IRON-QVV":"c3b5e86ebb211a42","SHN-150JED2-QV":"45f2c62a0b422cf4","SHN-150JED2-VV":"51f10a3d221f5ee9","SHN-200THO-QV":"54275465619de92a","SHN-200THOR-QV-W":"144db4e98cbb0d8c","SHN-200XTRE-QVV":"55f493fb56d4099f","SHN-200XY-QT-W":"3dd0fa95e0783601","SHN-200XY-VT-W":"bb8171b7df28b3ae","SHN-250CHI4V-QV":"eb22826c801e599c","SHN-XY15015-QV-W":"502de25fc86882c3","SHN-XY15015-VV-W":"ed45079d47958303","SK1":"3ca9e9d280fcdecf","SMC17RFFD":"bf94fedf1ebae6b2","SMCAF35DNE":"286de08b40888eb3","SMCAP122C1":"808d391bc43083c8","SMCAS121NG":"935c8db2ad0f6bad","SMCAS122BN":"62870e7504c5bb4c","SMCAS122IGL":"4dfd93019b6bc8a5","SMCAS12IFR-1":"cc7dad0e7b80af8d","SMCAS182IGL":"b8117633ff6b05de","SMCCG05HB":"27aca7374bf32b38","SMCCG07HB":"8d94c9491bb7abda","SMCCG15HB":"593fff1e377d52ef","SMCCG35HB1":"0a06458f21cbe8ff","SMCCOMAR30S":"633baba4fb822678","SMCCOMEGAN30N":"f5fb24141687a5d1","SMCCOOPRAH24N":"1ab2bfe9149815d7","SMCCOSERENA21N":"d4b2b838e08dee88","SMCDS01MB3":"41867ffeec1a9ca3","SMCDS03PB2":"235259824905b9b6","SMCHT10NE":"540d1c9e3f4118c4","SMCLC12NE":"9a2c3bf1646878a9","SMCLC2SL":"5e824c6297098d50","SMCLV17BN3":"ac59edd19eb3efe3","SMCMW20P1":"29e8303e9828c87f","SMCMW32N":"97f7354457b0a6db","SMCOA25SL":"7873d2c6ac8b9750","SMCPL20NE":"4e0794732f0d75de","SMCPR1200WAQ":"92abd6c5cd1422b0","SMCRF06TMGO":"dd327934318528e6","SMCRF14TMGO":"16157425583204ae","SMCRF17GO":"75348e7c6f356a69","SMCRF18SS":"e548374366f922e2","SMCRF33FGP":"1d4999125e66d158","SMCRF33FSP":"8c68dd218ce7116b","SMCRF33NE":"df36805654a5a550","SMCVN16PB4":"9a0e82ea2f77d050","SMCVN16PB6":"9eeee490ee1978d3","SMCVN16PN3":"5b84d6ee779257a3","SMCVN18MBN":"852a7f40698cc4ff","SMCVN18PB2":"de2a6932c09d2179","SMCVT15LC":"4fca2779f34c5c26","SMG26N5MNBAB0":"58da7e1644381511","SMG47N8MSBAB0":"c3aa8081652aa4cb","SOPORTE":"90cd24520adae830","SORRENTO":"ae7c9b9fef5b906f","SRS-ULT10-BCLA":"8573f0ad6998948a","SRS-ULT30-WCLA":"44f6bd4b3ebd5c89","SRS-ULT50_WZLA":"0ee781621f1e4bb9","SRS-ULT70-CLA7":"83cba30fec873f5b","SRS-ULT700/ZLA9":"4ac55ceb39907630","SRSULT3000/ZLA9":"60283421cbb6a27a","ST-720":"33e6562bcac0e8e0","SW2003":"848baaaa929a4a57","T430W":"1365fed00135ab43","T530DW":"624074acbb93c576","TAB-RPAD2P-G8-256":"53b144ec4ae96aa8","TAB-X8B-G4-128":"4e0253a7c029b4f9","TD-150BCR-QT":"f58ad4b81510bd4d","TD1200ELK-Q0-P":"cdf1326a24bfd905","TD500VOLX-Q":"09673a942ade8c09","TK-125QJ1257-FV":"de45eb919c334a80","TK-125QJ1257-RV":"0db634e29d6e9f65","TK-125QJ7F-VV-W":"f6a4562eb42607f9","TK-125TKPRO-QV-W":"19f32f70d81a4374","TK-125TKPRO-VV-W":"397cc0dc6903076e","TK-150JET-PT":"1e7c0e72eb070bbe","TK-150STRYKE-QV":"36448d7f330f6af0","TK-150STRYKE-VV":"f05b043cebcbfa30","TK-200CR3PRO-FV":"50695eee361b83c9","TND-1252-QV":"74d13ee1cab7c8c7","TND-150GN-GV":"ce03bef5ac48e77a","TND-150GN-QV":"1da3e845975da023","TND-150KBT-GV":"03138a803ea03d6c","TND-150KBT-QT":"ffd91142ce9f7bf7","TND-150KBT-QV":"a19a9155da318edf","TND-150SHD-VT":"af7625c17b09b408","TND-150SPIRIT-QT":"8d7454bfc4de6ce3","TND-150SPIRIT-QV":"7e2099e411a0e0e7","TND-150SPIRIT-VV":"4e240c709a0c1dd0","TND-150TRX-QT":"9c25c5dc703f7c89","TND-200GY-VT-C3":"9689d585ec741daf","TND-200VENGTL-RS-C3":"6b662e7d5cf91d61","TND-250GHO-QVS-C3":"5b23ec159e1c895c","TND-250HUR-GRT":"7ad57a628e53bc7b","TND-250RAP-QT":"8ad1fc48495c83f8","TURIN-ZAFIRO-CR":"8fe5df61df99f17b","TX5120EX4":"0a77bda7479ecca1","ULT-TOWER":"d7f22a0786e7124e","UN32H5000FPCZE":"00bd0f49b1fbf79b","UN43U8000FPCZE":"7fa40a79a705be55","UN50AU7000PCZE":"7f62bc095e0b1aa2","UN55M80HAPXPA":"55c3883c066ce018","UN55U8000FPCZE":"dc2724f034dee4ca","UN65DU7000PCZE-C":"8731132157ce9ac7","UN65DU7000PCZE":"382a08e7d89d215a","UN65M80HAPXPA":"55c3883c066ce018","UN65U8000FPCZE":"a9bac9314b2bc421","UN70U8000FPCZE":"63ecd80899bb43f2","UN75M80HAPXPA":"b79c4a4d272171f6","UN75U8000FPXPA":"49ee895f1d440062","UN85U8000FPXPA":"794f5c518913149a","UN85U8500HPXPA":"de2a01271817a480","UN98DU9000PXPA-1":"b6cc04f2beb13590","Un50U8000Fpcze":"547b5901692fdedc","VK122C31":"1c6afdf33b156a48","VM242C31":"9a7458649ff3ee45","VM242C9":"1bd6c4461b01e1cb","VOLT-140-W":"5112fd1e82a9f14c","VOLT-140":"dc4365c410c80344","VS25GMIW":"0147cbbc6f41e3a8","VS25LQIK":"b74e2de9bb92d2e1","VS25VVNW":"a5a2f5b6aed913f9","VS25XHWC":"59bc207ac050b09a","VS25XHWCB":"064adbd907d254fe","VT38WPP":"98c5866ed52cff96","VT48SPYC":"261b3ddfcad601ae","WA21CG6746BDAP":"e9da8db63e555b90","WA21CG6746BWAP":"1eb3aac96cd863a1","WA80F21S8CAP":"c2ad7743f2b5cea5","WD11FG6B34BBED":"4a52e83e4cca664f","WD13MVC4S6":"f1a8c88471bd1473","WF22C6400AP_AP":"cc368c917dd97343","WF26DG8250AVAP":"7b6984b8331f8eda","WH-555G":"04364df138bd2c8d","WH-BL603B":"28e70bcca5e7a719","WH22DBH570EVAP":"df087f628faa9c0f","WL-580":"bcebec01e892101b","WM23VFXS6":"f0b89280ed8348d9","WM25MV2S6W":"05e4db4c53fe84ab","WM25WV25GW":"dea436ae4975cb89","WM25WV2S6W":"dcd9928a75ed6578","WP15MAR":"0d915fd9a425ed3a","WRW25CKTMB":"7d07ebc2dfd6cdec","WRW25CKTWW":"989b075e892d84e6","WRW32CKTMB":"45184b5b9294f90f","WRW32CKTWW":"a04b2264bb21b9a8","WT19MV6T":"cae629c7a3735a55","WT19MVTM":"fd26c2d7ce72d2ab","WT20OBTX6T":"ce3de73fd671f17a","WT23EGTX6":"52ef761f8b5ef766","WT23EWTX6":"2acd2d0d46470955","WT25EWTX6":"8661d72a2125beae","WT25PBTX6":"bb35c93e508f015c","WT32409D":"3041b283f37c5e47","WW11DG6U34LEED":"19fc492a15ce5420","WW20LBAHLA":"b19cc937815faaac","WW20LTAHLA":"c122ef4b55f38ffd","WWG18BSHLA":"07ca6317518dd89e","WWTT12M7USUZW":"4245924d891d7372","WWTT15M7USUZX":"f4705cac1ea5b102","Wk22Vs6Pe":"97cfbe4a845105d7","Z1-150SPR-PRO-QVT":"3c01f4bf108e02df","Z1-175SPR-PRO-GV":"06d7235945eb3627","Z1-175SPR-PRO-QV":"2deec48a210aff06","Z1-175SPR-PRO-QVT":"8af082dd433d513a","Z1-200AK-EVO-QVT":"41c4d91fa5af815f","Z1-200PHT-QR":"d483e9d47f30f4ef","Z1-200VNT-VIT":"6ad3094ecb3eaded","Z1-250COBRA-RS":"d61da688b49f8991","Z1-250TOPR-NS":"d1dc65aa8f7cc238","Z1-250TRIAL-NIS":"413b73890363c9b3","Z1-300ENDU-VS":"4de77b55b256c24d","ZAEH0129EC":"09f5b8c958b11854","ZAPB4":"4a1ff27f7c16234b","BAJAJ-CT125":"d849bc26f75c1c52","BAJAJ-PLATINA100":"e8f8e386e9808cfe","KEEWAY-MINNIX150":"bee8b94b47f5e5aa","KEEWAY-RK180E":"9cded8eef84d1463","SUZUKI-AX4":"e80c3a3b274dfc22","SUZUKI-GN125F":"08b2c6fe05477842"}, FOTOS_PESO = 17161072;
 const bancoEmbebido = () => !!FOTOS_B64;
@@ -3683,7 +3744,7 @@ async function loadMatrixFile(file) {
   if (!base && !esp.length) throw lastErr || new Error('El archivo no tiene hojas con datos.');
   if (!base) return sumarEspeciales(esp, file.name);
   base.rows = esp.concat(base.rows);
-  setMatrix(base, file.name + (hoja && wb.SheetNames.length > 1 ? ' (hoja ' + hoja + ')' : ''), false);
+  setMatrix(base, file.name + '', false);
   const nP = base.rows.length - esp.length;
   return `Cargaste ${nP} ${nP === 1 ? 'producto' : 'productos'}${esp.length ? ' y ' + esp.length + (esp.length === 1 ? ' pieza' : ' piezas') + ' de precios desde o autoliquidables' : ''} de ${file.name}.`;
 }
@@ -4217,7 +4278,8 @@ function rowAlerts(row, c) {
     const ph = (c.photoBy || {})[k];
     const [col, nn] = k.split('#');
     if (!ph || !ph.code) { if (k === 'MODELO#1' && !row.photoFile) a.push('Sin foto'); continue; }
-    if (!ph.file) a.push(k === 'MODELO#1' ? 'Sin foto' : 'Sin foto de ' + col.replace(/_/g, ' ').toLowerCase() + (+nn > 1 ? ' ' + nn : ''));
+    if (!ph.file && k !== 'MODELO#1' && esColumnaRegalo(col)) { if (!a.includes('Falta la foto del regalo')) a.push('Falta la foto del regalo'); }
+    else if (!ph.file) a.push(k === 'MODELO#1' ? 'Sin foto' : 'Sin foto de ' + col.replace(/_/g, ' ').toLowerCase() + (+nn > 1 ? ' ' + nn : ''));
   }
   if (row.photoError) a.push('Foto ilegible');
   // Estos productos se venden por su capacidad: si no salió, hay que ponerla en la matriz
@@ -4238,7 +4300,7 @@ function rowAlerts(row, c) {
   const colRegalo = normalizeKey((state.cols && state.cols.regalo) || '');
   const cajaRegalo = (c.fields || (c.tpl && c.tpl.fields) || []).some(f => f.type === 'photo'
     && (normalizeKey(f.source || '') === colRegalo || esColumnaRegalo(normalizeKey(f.source || '')) || f.gifts === true));
-  if (cajaRegalo && (c.gifts || []).some(g => !g.file)) a.push('Falta la foto del regalo');
+  if (cajaRegalo && (c.gifts || []).some(g => !g.file) && !a.includes('Falta la foto del regalo')) a.push('Falta la foto del regalo');
   if (!c.forma && c.tipo !== 'mailing') a.push('Sin forma de pago');
   const usesLogo = (c.fields || (c.tpl && c.tpl.fields) || []).some(f => f.type === 'logo' && (f.show === 'always' || (f.show === 'credito') === c.esCredito));
   if (usesLogo) {
@@ -5552,7 +5614,7 @@ async function openTemplateZip(file, slot) {
   refreshTemplatesUI();
   const partes = grupos.map(f => FORMATO_LABEL[f] + ' (' + puestas[f].join(', ') + ')');
   if (tvwDelZip.length) partes.push('la plantilla de TV Wall Studio');
-  toast('Del .zip' + (state.cadena ? ' de ' + state.cadena : '') + ' cargaste: ' + partes.join(' · ') + '.'
+  toast('Listo: cargaste las plantillas' + (state.cadena ? ' de ' + state.cadena : '') + ' para ' + grupos.map(f => FORMATO_LABEL[f]).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.' + (tvwDelZip.length ? ' También la de TV Wall Studio.' : '')
     + (sinSitio.length ? ' No supe dónde va ' + sinSitio.slice(0, 3).join(', ') + (sinSitio.length > 3 ? ' y ' + (sinSitio.length - 3) + ' más' : '') + '.' : ''));
 }
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -5713,7 +5775,7 @@ async function saveTemplate() {
     ...hay.map(par => '  ' + nombreDe(par) + '  →  ' + KIND_LABEL[par[1]] + ' de ' + FORMATO_LABEL[par[0]]),
     '',
     'plantillas.json trae las ' + hay.length + ' juntas: es el que conviene abrir para cargarlas todas de una vez.',
-    'En la herramienta, paso 1: "Abrir el .zip o el .json" y elige este archivo.',
+    'En la herramienta, paso 2: "Cargar plantillas (.zip)" y elige este archivo.',
     'Guardado el ' + today() + '.',
   ].join('\n'));
   const blob = await zip.generateAsync({ type: 'blob' });
@@ -5761,6 +5823,7 @@ function prepararTvWall() {
 function altoTvWall() {
   const cab = document.querySelector('header.topbar');
   if (cab) document.documentElement.style.setProperty('--hh', (cab.offsetHeight + 24) + 'px');
+  if (cab) document.documentElement.style.setProperty('--cab', cab.offsetHeight + 'px');
 }
 // El navegador no deja que TV Wall Studio descargue por su cuenta cuando está abierta dentro
 // de PILAS: nos manda el archivo y lo guardamos nosotros, que es lo que sí funciona.
@@ -5919,7 +5982,7 @@ function crearMailing() {
   matchAssets();
   buildBoard(); fillPreviewSelect(); updateSteps();
   toast(`Armaste ${nuevas.length} ${nuevas.length === 1 ? 'pieza' : 'piezas'} de mailing con ${picks.length} promociones. Usa {NOMBRE_1}, {PRECIO_1}, {NOMBRE_2}… en la plantilla de mailing.`);
-  if (!plantillasDeFormato(formatoActivo()).mailing) toast('Todavía no hay plantilla de mailing: por ahora esas piezas usan otra. Cárgala en el paso 1 o créala en "Editar plantilla".');
+  if (!plantillasDeFormato(formatoActivo()).mailing) toast('Todavía no hay plantilla de mailing: por ahora esas piezas usan otra. Cárgala en el paso 2 o créala en "Editar plantilla".');
 }
 function paintRowMeta(row, c) {
   const el = row.el; if (!el) return;
@@ -6059,7 +6122,8 @@ function updateSteps() {
       $(`[data-clear="${k}"][data-fmt="${f}"]`).hidden = !(tk && quedan > 1);
     }
   }
-  $('#stepTpl').classList.toggle('done', !!t);
+  const deEjemplo = todasLasPlantillas().every(x => /ejemplo/i.test(x.name || ''));
+  $('#stepTpl').classList.toggle('done', !!t && !deEjemplo); $('#tplBanner').hidden = !(t && deEjemplo && state.rows.length && !state.isDemo);
   $('#mxStatus').textContent = state.rows.length ? (() => { const n = state.rows.filter(r => !tipoEspecial(r)).length, l = [n ? `${n} productos` : ''].concat(ESPECIALES.map(t => { const m = state.rows.filter(r => tipoEspecial(r) === t).length; return m ? `${m} ${m === 1 ? (t === 'desde' ? 'precio desde' : 'autoliquidable') : KIND_LABEL[t]}` : ''; })).filter(Boolean); return l.join(', ').replace(/, ([^,]*)$/, ' y $1') + ` de ${state.mxName}.`; })() : 'Todavía no hay matriz.';
   $('#stepMx').classList.toggle('done', state.rows.length > 0 && !state.isDemo);
   const total = state.photos.size, withP = state.rows.filter(r => r.photoFile).length;
@@ -7343,7 +7407,7 @@ async function assetsEspeciales(row) {
 const filasDe = t => state.rows.filter(r => r.include && tipoEspecial(r) === t);
 async function descargarEspeciales(t) {
   const rows = filasDe(t).filter(r => formatosParaFila(r).length), st = $('#espStatus'); st.hidden = false;
-  if (!rows.length) { st.textContent = 'Carga primero la plantilla de ' + KIND_LABEL[t] + ' en el paso 1.'; return; }
+  if (!rows.length) { st.textContent = 'Carga primero la plantilla de ' + KIND_LABEL[t] + ' en el paso 2.'; return; }
   const modo = t === 'desde' ? $('#desdeModo').value : 'imagen', trabajos = [];
   for (const row of rows) for (const f of formatosDeFila(row)) { if (modo !== 'imagen') trabajos.push({ row, f, video: true }); if (modo !== 'video') trabajos.push({ row, f }); }
   const fmt = $('#fmtSel').value, mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png', antes = state.formatoRender, fallas = [];
@@ -7472,7 +7536,7 @@ function sumarEspeciales(esp, nombre) {
    Sale sola la primera vez que se abre PILAS después de publicarla, una vez por navegador,
    y queda en el botón "Novedades".
    zonas: recuadros de un slide que llevan a otro, en % del slide [x, y, ancho, alto, destino]. */
-const NOVEDADES = /*LISTA*/[{"id": "2026-12-28", "nombre": "Ver cada pieza en Story, Post y TV Wall", "fecha": "28 dic 2026", "slides": ["Actualización del 28 de diciembre. Mira cada pieza en Story, Post y TV Wall. También: combos completos en los videos y motos Bajaj, Suzuki y Keeway.", "Ver en grande: paso 1. Haz clic en la imagen de la pieza. 1 A la derecha, en Piezas, busca la que quieres revisar. 2 Haz clic en su imagen. Qué pasa después La pieza se abre en grande. Si es un precio desde, los productos se mueven igual que en el video. No se descarga nada.", "Ver en grande: paso 2. Elige el formato arriba. 1 Haz clic en Story, Post o TV Wall. La pieza cambia al instante. 2 Descargar esta pieza baja solo el formato que estás viendo. 3 Editar imagen cambia solo ese formato. Los otros quedan como estaban. Qué pasa después La próxima pieza que abras sale en el mismo formato, para revisar todas seguidas.", "Ver en grande: si algo no sale. ¿Un botón está en gris?. 1 Falta la plantilla de ese formato para esa pieza. 2 Pide esa plantilla a diseño y súbela en el cuadro 1, con Cargar plantillas. Qué pasa después El botón se activa solo y ya puedes ver y descargar ese formato.", "Videos de precios desde. Los combos salen completos. 1 En el Excel, hoja Precios desde, une con + lo que va en el mismo combo. 2 Separa un combo de otro con punto y coma. 3 En NOMBRES escribe lo que sale encima de cada uno, en el mismo orden. Es opcional. Qué pasa después Los productos van juntos y centrados. Si a un combo le falta un código o una foto, PILAS te avisa y no lo pone en el video.", "Fotos nuevas. Seis motos que vienen sin código en las láminas. Bajaj CT 125 BAJAJ-CT125 Bajaj Platina 100 BAJAJ-PLATINA100 Suzuki AX4 SUZUKI-AX4 Suzuki GN125F SUZUKI-GN125F Keeway Minnix 150 KEEWAY-MINNIX150 Keeway RK 180E KEEWAY-RK180E. Cómo se usan Escribe el texto naranja en la columna PRODUCTOS (CÓDIGOS), como si fuera el código. Ese texto no sale en la pieza.", "Y además. PILAS va más rápido. Al abrir la página Ya no baja todas las fotos: solo las de tu matriz. Quedan guardadas en tu navegador. Al cargar plantillas El .zip se lee una sola vez, así que carga más rápido. Al crear videos Tardan cerca de la mitad, con la misma calidad. ¿Tienes que hacer algo? No. Si algo se ve raro, recarga la página. ¿Quieres volver a ver esto? Está siempre en el botón Novedades, arriba."]}, {"id": "2026-12-24", "nombre": "Precios desde y autoliquidables", "fecha": "24 dic 2026", "indice": 3, "zonas": {"3": [[4.06, 24.6, 29.48, 47, 5, "Caso A: las diapositivas"], [35.26, 24.6, 29.48, 47, 8, "Caso B: solo los datos o un Excel"], [66.46, 24.6, 29.48, 47, 12, "Caso C: una sola gráfica"]]}, "slides": ["Actualización del 24 de diciembre. Precios desde y autoliquidables. Qué son, dónde hacer clic y qué pasa en cada caso.", "Lo nuevo. Ahora PILAS hace dos gráficas más. Precio desde Un precio gancho para varios productos: “Audio desde $59,99”. Sale en video: el precio se queda fijo y los productos van pasando. Autoliquidable o regalo Lo que el cliente se lleva por comprar: “Por $0,99 más en tu cuota” o “Por compras desde $1.299”. Sale en imagen.", "Empieza aquí. ¿Qué tienes a la mano?. A Las diapositivas El PowerPoint que manda el área comercial. PILAS lo lee y arma todo. Slides 5 a 7 B Solo los datos o un Excel Solo autoliquidables, solo precios desde, o los dos. No necesitas diapositivas. Slides 8 a 11 C Una sola gráfica La escribes directo en PILAS, sin ningún archivo. Slide 12. En los tres casos Primero carga las plantillas (slide 4). Al final revisas y descargas igual (slides 13 y 14).", "Siempre primero. Carga las plantillas de la cadena. 1 En el panel de la izquierda, cuadro 1, haz clic en Cargar plantillas. 2 Elige el .zip de tu cadena. No lo descomprimas. Qué pasa después Stories, TV Wall y Post dicen cuántas plantillas tienen. Si después cargas otra cadena, se quitan las de la anterior.", "Caso A: tengo las diapositivas. Sube el PowerPoint. 1 En el cuadro 2, haz clic en Sube tus diapositivas y descarga la matriz. 2 Elige tu archivo .pptx y espera. Qué pasa después Se descarga un Excel y aparece “Listo”. Si las láminas son fotos puede tardar varios minutos: no cierres la pestaña.", "Caso A: tengo las diapositivas. Revisa el Excel que se descargó. 1 Ábrelo y mira abajo: tiene las hojas Precios desde y Autoliquidables. 2 Lee la columna OBSERVACIONES. Ahí dice qué falta. 3 Corrige lo que haga falta y guarda. Ten en cuenta Cada fila es una gráfica. Si una hoja está vacía, es que las diapositivas no traían de esas.", "Caso A: tengo las diapositivas. Vuelve a subir el Excel a PILAS. 1 En el cuadro 2, haz clic en Subir Excel o CSV y elige el que guardaste. Qué pasa después Las gráficas nuevas aparecen a la derecha, arriba de los productos. Atajo ¿No corregiste nada? Haz clic en Usar estas filas aquí, debajo del botón de diapositivas, y te ahorras este paso.", "Caso B: solo tengo los datos o un Excel. Descarga el Excel en blanco. 1 En el cuadro 2, haz clic en Excel en blanco. 2 Elige De precios desde o De autoliquidables. Qué pasa después Se descarga un Excel vacío, con otra hoja que explica qué va en cada columna. ¿Ya tienes tu propio Excel? Súbelo directo si sus columnas se llaman igual que las del Excel en blanco.", "Caso B: solo tengo los datos o un Excel. Llena el de precios desde. 1 TÍTULO: lo que se anuncia. 2 TIPO DE OFERTA: PRECIO DESDE, CUOTA SEMANAL DESDE, CUOTA MENSUAL DESDE o HASTA % DCTO. 3 VALOR: el precio, la cuota o el porcentaje. 4 PRODUCTOS: los códigos, separados por punto y coma.", "Caso B: solo tengo los datos o un Excel. Llena el de autoliquidables. Si el cliente… TIPO DE REGALO Llena también paga $0,99 más en la cuota AUTOLIQUIDABLE VALOR EXTRA EN LA CUOTA: 0.99 compra desde $699 REGALO POR MONTO MONTO DESDE: 699 compra una TV REGALO POR COMPRA APLICA A: TV. Siempre PRODUCTOS (CÓDIGOS): los códigos de los regalos, separados por punto y coma. Si pones varios, el cliente elige uno. Opcional NOMBRES: Licuadora; Ventilador. FRASE: si la dejas vacía, PILAS la escribe sola.", "Caso B: solo tengo los datos o un Excel. Súbelo y mira qué pasa con lo que ya tenías. En el cuadro 2, haz clic en Subir Excel o CSV y elige tu archivo. Subes solo autoliquidables Se agregan. Tus productos y tus precios desde se quedan. Subes solo precios desde Se agregan. Tus productos y tus autoliquidables se quedan. Subes otra vez del mismo tipo El archivo nuevo reemplaza a los de ese tipo. Lo demás se queda. Subes un Excel que trae productos Empieza de cero: reemplaza todo. Sube primero ese y después los otros.", "Caso C: es una sola gráfica. Créala sin ningún archivo. 1 Arriba a la derecha, haz clic en + Precio desde o + Autoliquidable. 2 Llena los cuadros. En Productos van los códigos, separados por punto y coma. 3 Haz clic en Guardar. Qué pasa después La gráfica aparece junto a las demás. Si te equivocaste, ábrela con Editar datos y productos.", "Para terminar. Revisa cada gráfica. 1 Haz clic en la imagen: se abre grande y el precio desde se mueve. 2 Lista en verde: está bien. En rojo: dice qué falta. 3 Quita el visto del formato que no quieras. 4 Editar datos y productos corrige el precio o los códigos.", "Para terminar. Descarga. 1 Elige si los precios desde salen en video, imagen o los dos. 2 Haz clic en Descargar precios desde. 3 Haz clic en Descargar autoliquidables. Qué pasa después Baja un .zip con las carpetas stories, posts y tvwall. Si es un solo archivo, baja suelto. Mientras se crean los videos, no cierres la pestaña.", "Si algo sale mal. Qué dice PILAS y qué haces. “Falta la plantilla” Carga el .zip de la cadena en el cuadro 1. “Sin foto de…” Arriba, haz clic en Fotos y Elegir fotos sueltas. El archivo se llama como el código. Si el código tiene /, usa _. “Faltan los productos”, “Falta el valor” o “Falta el título” Haz clic en Editar datos y productos y escríbelo. “Ese Excel está vacío” Llena al menos una fila debajo de los encabezados y súbelo otra vez. “Este navegador no crea videos MP4” Abre PILAS en Chrome o Edge, en una computadora."]}]/*FIN LISTA*/;
+const NOVEDADES = /*LISTA*/[{"id": "2026-12-28b", "nombre": "Más simple, con campanita y manual", "fecha": "28 dic 2026", "slides": ["Nuevo. Todo en 3 pasos. Ahora primero va tu Excel y después las plantillas.", "Cada lado baja por su cuenta. Pon el mouse encima del lado que quieres mover y usa la ruedita.", "¿La campanita se mueve?. Hay algo nuevo. Haz clic y mira hasta el último slide para que se quede quieta.", "¿Tienes una duda? Abre el Manual. Ahí está cómo hacer todo y qué hacer si algo sale mal."]}, {"id": "2026-12-28", "nombre": "Ver cada pieza en Story, Post y TV Wall", "fecha": "28 dic 2026", "slides": ["Nuevo. Mira la pieza en grande. Haz clic en su imagen.", "Elige Story, Post o TV Wall. Cambia al instante, sin descargar nada.", "Los combos ya salen completos. En el Excel, une con + lo que va junto en el video."]}, {"id": "2026-12-24", "nombre": "Precios desde y autoliquidables", "fecha": "24 dic 2026", "slides": ["Nuevo. Dos gráficas nuevas. PILAS ya hace precios desde y autoliquidables.", "Súbelas como siempre. Con tus diapositivas o tu Excel. ¿No tienes ninguno? Usa Excel en blanco.", "¿Es una sola? Hazla a mano. Los botones están arriba de las piezas.", "Descárgalas en el paso 3. Cada tipo tiene su propio botón."]}]/*FIN LISTA*/;
 const NOVEDADES_IMG = {};
 const NOV_SITIO = 'https://cdizquierdoc-hub.github.io/pilas/', NOV_CLAVE = 'pilas-novedad-vista';
 let novAbierta = null, novN = 0;
@@ -7481,12 +7545,24 @@ function novImagen(img, nv, i) {
   const r = novRuta(nv, i); img.onerror = () => { img.onerror = null; img.src = NOV_SITIO + r; };   // la copia suelta sin las imágenes las pide al sitio
   img.src = NOVEDADES_IMG[r] ? 'data:image/webp;base64,' + NOVEDADES_IMG[r] : r;
 }
+// La campanita se mueve mientras quede alguna sin ver hasta el final
+const NOV_LEIDAS = 'pilas-novedades-leidas';
+function novLeidas() {
+  try { const g = localStorage.getItem(NOV_LEIDAS); if (g) return new Set(JSON.parse(g)); const v = localStorage.getItem(NOV_CLAVE), k = NOVEDADES.findIndex(n => n.id === v); return new Set(k < 0 ? [] : NOVEDADES.slice(k).map(n => n.id)); } catch (e) { return novSesion; }
+}
+const novSesion = new Set();
+function novMarcar(...ids) { const s = novLeidas(); ids.forEach(i => { s.add(i); novSesion.add(i); }); try { localStorage.setItem(NOV_LEIDAS, JSON.stringify([...s])); } catch (e) {} pintarCampana(); }
+function pintarCampana() {
+  const s = novLeidas(), n = NOVEDADES.filter(x => !s.has(x.id)).length, b = $('#btnNov');
+  b.classList.toggle('nuevas', n > 0); $('#novCnt').hidden = !n; $('#novCnt').textContent = n; b.setAttribute('aria-label', n ? `Novedades: ${n} sin ver` : 'Novedades');
+}
 function novIr(i) {
   const nv = novAbierta, tot = nv.slides.length; novN = Math.max(0, Math.min(tot - 1, i));
   const img = $('#novImg'); img.alt = nv.slides[novN]; novImagen(img, nv, novN);
   if (novN + 1 < tot) novImagen(new Image(), nv, novN + 1);
   $('#novZonas').innerHTML = ((nv.zonas || {})[novN + 1] || []).map(z => `<button type="button" data-ir="${z[4]}" aria-label="${esc(z[5])}" style="left:${z[0]}%;top:${z[1]}%;width:${z[2]}%;height:${z[3]}%"></button>`).join('');
   $('#novPuntos').innerHTML = nv.slides.map((_, k) => `<button type="button" data-ir="${k + 1}" aria-label="Slide ${k + 1} de ${tot}"${k === novN ? ' aria-current="true"' : ''}></button>`).join('');
+  if (novN === tot - 1) novMarcar(nv.id);
   $('#novCuenta').textContent = (novN + 1) + ' de ' + tot;
   $('#novAtras').disabled = novN === 0; $('#novSig').textContent = novN === tot - 1 ? 'Listo' : 'Siguiente';
   $('#novIndice').hidden = !nv.indice || novN + 1 <= nv.indice;
@@ -7494,12 +7570,15 @@ function novIr(i) {
 // Quien se perdió varias actualizaciones ve la última y un enlace a las demás
 function abrirNovedad(nv, i, faltan) { novAbierta = nv; $('#novOtras').hidden = !faltan; $('#dlgNovTitulo').textContent = nv.nombre; novIr(i || 0); if (!$('#dlgNov').open) $('#dlgNov').showModal(); $('#novSig').focus(); }
 function abrirListaNovedades() {
-  $('#novLista').innerHTML = NOVEDADES.map((nv, k) => `<div class="nov-item"><img alt="" data-k="${k}"><div><b>${esc(nv.nombre)}</b><span>${esc(nv.fecha)}, ${nv.slides.length} slides</span></div><button type="button" class="btn btn-ink" data-ver="${k}" aria-label="Ver ${esc(nv.nombre)}">Ver</button></div>`).join('');
+  const leidas = novLeidas();
+  $('#novLista').innerHTML = NOVEDADES.map((nv, k) => `<div class="nov-item${leidas.has(nv.id) ? '' : ' nueva'}"><img alt="" data-k="${k}"><div><b>${esc(nv.nombre)}${leidas.has(nv.id) ? '' : '<span class="chip">Nuevo</span>'}</b><span>${esc(nv.fecha)}, ${nv.slides.length} slides</span></div><button type="button" class="btn btn-ink" data-ver="${k}" aria-label="Ver ${esc(nv.nombre)}">Ver</button></div>`).join('');
   $$('#novLista img').forEach(im => novImagen(im, NOVEDADES[+im.dataset.k], 0));
   $$('#novLista [data-ver]').forEach(b => b.addEventListener('click', () => { $('#dlgNovLista').close(); abrirNovedad(NOVEDADES[+b.dataset.ver]); }));
   $('#dlgNovLista').showModal();
 }
 function cablearNovedades() {
+  novMarcar();   // deja escrito lo que ya se había visto antes de que existiera la campanita
+  $('#novTodas').addEventListener('click', () => { novMarcar(...NOVEDADES.map(n => n.id)); $('#dlgNovLista').close(); });
   $('#btnNov').addEventListener('click', abrirListaNovedades);
   $('#novCerrar').addEventListener('click', () => $('#dlgNov').close()); $('#novListaCerrar').addEventListener('click', () => $('#dlgNovLista').close());
   $('#novOtras').addEventListener('click', () => { $('#dlgNov').close(); abrirListaNovedades(); });
@@ -7522,6 +7601,97 @@ function mostrarNovedadUnaVez() {
   abrir();
 }
 /*FIN NOVEDADES*/
+
+/*MANUAL*/
+/* ---------- manual: cómo se usa PILAS, sin tecnicismos ------------------------
+   Es texto, no imágenes: pesa casi nada y se arma recién cuando alguien lo abre.
+   Cada tema: [id, pregunta, respuesta]. */
+const manPasos = (...l) => '<ol>' + l.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+const manHoja = (h, ...f) => '<div class="hoja"><table><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + f.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const manOjo = t => '<p class="ojo">' + t + '</p>';
+const MANUAL = () => [
+  ['inicio', 'Empieza aquí', []],
+  ['formas', 'Qué quieres hacer', [
+    ['diapos', 'Tengo las diapositivas (PowerPoint)', manPasos('Haz clic en <b>Subir diapositivas</b> y elige tu archivo .pptx.', 'Se descarga un Excel. Ábrelo y lee la columna <b>OBSERVACIONES</b>: ahí dice qué falta.', 'Corrige, guarda y súbelo con <b>Subir Excel</b>.') + manOjo('¿No hay nada que corregir? Haz clic en <b>Usar estas filas aquí</b> y listo.') + '<p>¿Las láminas son fotos? Antes de subirlas abre <b>Más opciones</b> y marca <b>Leer el texto de las láminas que son fotos</b>. Tarda más.</p>'],
+    ['excel', 'Tengo un Excel', manPasos('Haz clic en <b>Subir Excel</b> y elige tu archivo.', 'Tus piezas aparecen a la derecha.') + '<p>El Excel necesita, como mínimo, estas columnas:</p>' + manHoja(['MODELO', 'FORMA DE PAGO', 'PRECIO o CUOTA'], ['SMCLC12NE', 'CONTADO', '49,99'], ['ICS-125S-MAX-QV', 'CREDITO', '17,99']) + manOjo('Si subes otro Excel de productos, reemplaza al anterior.')],
+    ['blanco', 'Solo quiero precios desde o autoliquidables', manPasos('Haz clic en <b>Excel en blanco</b> y elige cuál quieres.', 'Llénalo. Cada fila es una gráfica. Trae una hoja que explica cada columna.', 'Súbelo con <b>Subir Excel</b>.') + manOjo('Se suma a lo que ya tenías. Tus productos no se borran.')],
+    ['una', 'Quiero una sola gráfica, sin Excel', manPasos('Arriba de las piezas, haz clic en <b>+ Precio desde</b> o <b>+ Autoliquidable</b>.', 'Llena los datos y haz clic en <b>Guardar</b>.')],
+    ['pegar', 'Quiero copiar y pegar desde Excel', manPasos('En Excel, copia las filas <b>con sus encabezados</b>.', 'En PILAS, haz clic en <b>Pegar desde Excel</b> y pega.', 'Haz clic en <b>Usar estas filas</b>.')],
+    ['combos', 'Quiero un video con combos', '<p>En la hoja <b>Precios desde</b>, usa <b>+</b> para unir lo del mismo combo y <b>;</b> para separar un combo de otro.</p>' + manHoja(['PRODUCTOS (CÓDIGOS)', 'NOMBRES'], ['CE250 + CKSTSM400-013; CKSTAF11MCDDF-013 + BVSTDCS12B-013', 'Cafetera + sanduchera; Freidora + cafetera']) + '<p><b>NOMBRES</b> es lo que sale encima de cada combo. Es opcional y va en el mismo orden.</p>'],
+    ['plantillas', 'Quiero cargar las plantillas de mi cadena', manPasos('En el paso 2, haz clic en <b>Cargar plantillas (.zip)</b>.', 'Elige el .zip de tu cadena. <b>No lo descomprimas.</b>') + manOjo('Si cargas otra cadena, se quitan las plantillas de la anterior.')],
+    ['ver', 'Quiero ver cómo queda en Story, Post o TV Wall', manPasos('Haz clic en la <b>imagen</b> de la pieza.', 'Arriba, elige <b>Story</b>, <b>Post</b> o <b>TV Wall</b>.', 'Si te gusta, haz clic en <b>Descargar esta pieza</b>.')],
+    ['descargar', 'Quiero descargar todo', manPasos('En cada pieza, marca los formatos que quieres. Para todas a la vez, usa la barra <b>Formatos de todas las piezas</b>.', 'Quita la marca <b>Incluir en la descarga</b> a las que no quieras.', 'En el paso 3, haz clic en el botón de descargar.') + '<p>Los productos, los precios desde y los autoliquidables tienen cada uno su botón. Baja un .zip con una carpeta por formato.</p>'],
+    ['mailing', 'Quiero juntar varias promociones en una imagen (mailing)', manPasos('Marca <b>Para el mailing</b> en 2 o más productos. Caben hasta ' + MAIL_TOPE + '.', 'Haz clic en <b>Armar la pieza de mailing</b>.', 'Descárgala con <b>Descargar imagen mailing</b>.')],
+    ['nombre', 'Quiero cambiar el nombre de un producto', '<p>Haz clic en el nombre, debajo de la imagen, y escribe. La pieza se actualiza sola.</p>'],
+    ['mover', 'Quiero mover o cambiar algo en una sola pieza', manPasos('Haz clic en la imagen y luego en <b>Editar imagen</b>.', 'Arrastra lo que quieras mover. Doble clic en un texto para cambiarlo.', 'Haz clic en <b>Listo, volver a piezas</b>.') + '<p>¿Te equivocaste? <b>Ctrl + Z</b> deshace y <b>Restablecer</b> la deja como estaba.</p>'],
+    ['editar', 'Quiero cambiar la plantilla para todas las piezas', manPasos('Arriba, entra a <b>Editar plantilla</b>.', 'Elige el formato y cuál plantilla vas a cambiar.', 'Haz el cambio y guarda con <b>Guardar todas (.zip)</b>, para compartirla con tu equipo.')],
+    ['fotos', 'Quiero agregar o cambiar una foto', manPasos('Ponle a la foto el <b>código del producto</b> como nombre. Ejemplo: SMCLC12NE.png', 'Arriba, haz clic en <b>Fotos</b> y luego en <b>Elegir fotos sueltas</b>.') + '<p>Mejor en PNG y sin fondo. Si el código tiene <b>/</b>, en el nombre de la foto pon <b>_</b></p>'],
+    ['logos', 'Quiero agregar el logo de una marca', manPasos('Ponle al archivo el nombre de la <b>MARCA</b>, igual que en el Excel.', 'Arriba, haz clic en <b>Logos</b> y luego en <b>Elegir logos sueltos</b>.')],
+    ['guardar', 'Quiero seguir después', '<p>PILAS guarda solo. Cuando vuelvas, haz clic en <b>Historial</b> y luego en <b>Abrir</b>.</p>' + manOjo('Queda en esta computadora y en este navegador.')],
+    ['pasar', 'Quiero pasarle mi trabajo a otra persona', manPasos('Haz clic en <b>Historial</b> y luego en <b>Exportar</b>.', 'Mándale el archivo.', 'Esa persona abre <b>Historial</b> y hace clic en <b>Abrir sesión de un archivo</b>.')],
+    ['reel', 'Quiero poner un reel en el TV wall', '<p>Arriba, entra a <b>TV Wall Studio</b>.</p>'],
+    ['offline', 'Quiero usarlo sin internet', '<p>Arriba, haz clic en <b>Fotos</b> y luego en <b>Descargar copia para usar sin internet</b>. Se abre con doble clic.</p>'],
+  ]],
+  ['errores', 'Algo salió mal', [
+    ['sinfoto', 'Dice “Sin foto”', '<p>PILAS no tiene la foto de ese código. Revisa que el código esté bien escrito. Si está bien, sube la foto en <b>Fotos</b>, <b>Elegir fotos sueltas</b>, con el código como nombre.</p>'],
+    ['regalo', 'Dice “Falta la foto del regalo”', '<p>En el Excel, escribe el <b>código</b> del regalo en lugar de su nombre. Si ya está, sube su foto.</p>'],
+    ['logo', 'Dice “Sin logo” o “Sin MARCA”', '<p>“Sin MARCA”: llena esa columna en el Excel. “Sin logo”: súbelo en <b>Logos</b>, con el nombre de la marca.</p>'],
+    ['codigo', 'Dice “Revisar el código”', '<p>La lámina no traía el código o PILAS no está segura. Compáralo con la lámina y, si hace falta, pídelo al área comercial.</p>'],
+    ['capacidad', 'Dice “Falta la capacidad”', '<p>Falta la medida (kg, lb o litros). Agrégala en la descripción del Excel o en el nombre de la pieza.</p>'],
+    ['pago', 'Dice “Sin forma de pago” o “Falta el plazo”', '<p>Llena esas columnas en el Excel: <b>CREDITO</b> o <b>CONTADO</b>, y los meses.</p>'],
+    ['reducido', 'Dice “Texto reducido” o “No cabe”', '<p>El texto es muy largo. “Reducido” se achicó para entrar: mira si se lee. “No cabe”: acórtalo.</p>'],
+    ['plantilla', 'Dice “Falta la plantilla”', '<p>Carga el .zip de tu cadena en el paso 2.</p>'],
+    ['productos', 'Dice “Faltan los productos” o “Sin productos”', '<p>Ese precio desde no tiene códigos. Haz clic en <b>Editar datos y productos</b>, debajo de la pieza, y escríbelos separados por <b>;</b></p>'],
+    ['incompleto', 'Dice “Combo incompleto”', '<p>Falta el código o la foto de algo del combo. Hasta que lo pongas, ese combo <b>no sale en el video</b>.</p>'],
+    ['modelo', 'Dice “No encontré una columna llamada MODELO”', '<p>Tu Excel no tiene esa columna, o los encabezados están repartidos en dos filas. Ponlos en una sola.</p>'],
+    ['otra', 'Las piezas salen con el diseño de otra campaña o azul de ejemplo', '<p>Todavía no cargas las plantillas de tu cadena. Hazlo en el paso 2.</p>'],
+    ['gris', 'Un formato sale en gris', '<p>No hay plantilla de ese formato. Pídela a diseño y cárgala en el paso 2.</p>'],
+    ['video', 'El video no se crea', '<p>Usa <b>Chrome</b> o <b>Edge</b> en una computadora. Otros navegadores no pueden crear el MP4.</p>'],
+    ['lento', 'Está lento o se quedó pegado', '<p>No cierres la pestaña mientras dice “Generando”. Si no avanza, recarga la página: tu trabajo está en <b>Historial</b>.</p>'],
+  ]],
+  ['faq', 'Preguntas frecuentes', [
+    ['privado', '¿Mi información se sube a internet?', '<p>No. Todo se hace dentro de tu navegador.</p>'],
+    ['perder', 'Cerré la página. ¿Perdí todo?', '<p>No. Haz clic en <b>Historial</b> y abre tu último trabajo.</p>'],
+    ['fecha', '¿Cómo cambio la fecha de la promoción?', '<p>En el Excel, cambia la columna <b>VIGENCIA</b> y vuelve a subirlo.</p>'],
+    ['semanal', '¿Sale la cuota semanal o la mensual?', '<p>Si la fila tiene <b>CUOTA SEMANAL</b>, sale esa. Si está vacía, sale la mensual.</p>'],
+    ['png', '¿PNG o JPG?', '<p>PNG se ve mejor. JPG pesa menos y va bien para WhatsApp.</p>'],
+    ['videoimg', '¿El precio desde puede salir en imagen?', '<p>Sí. En el paso 3, donde dice <b>Los precios desde salen en</b>, elige imagen, video o los dos.</p>'],
+    ['mismas', '¿Por qué los combos usan otra plantilla?', '<p>Si en el Excel la fila dice <b>COMBO</b>, usa la plantilla de combos. Si no hay, usa la de crédito o contado.</p>'],
+    ['motos', '¿Qué escribo si la lámina trae motos sin código?', '<p>Escribe esto como si fuera el código:</p>' + manHoja(['Moto', 'Escribe'], ['Bajaj CT 125', 'BAJAJ-CT125'], ['Bajaj Platina 100', 'BAJAJ-PLATINA100'], ['Suzuki AX4', 'SUZUKI-AX4'], ['Suzuki GN125F', 'SUZUKI-GN125F'], ['Keeway Minnix 150', 'KEEWAY-MINNIX150'], ['Keeway RK 180E', 'KEEWAY-RK180E'])],
+    ['version', '¿Cómo sé si tengo la última versión?', '<p>Recarga la página. Si la campanita de <b>Novedades</b> se mueve, hay algo nuevo.</p>'],
+  ]],
+];
+let manParte = 'inicio';
+const manTemas = l => l.map(([id, q, a]) => `<details data-tema="${id}"><summary>${q}</summary><div>${a}</div></details>`).join('');
+function pintarManual(parte) {
+  manParte = parte; const M = MANUAL(), sec = M.find(x => x[0] === parte) || M[0], caja = $('#manCuerpo');
+  $('#manNav').innerHTML = M.map(([id, t]) => `<button type="button" data-parte="${id}"${id === sec[0] ? ' aria-current="true"' : ''}>${t}</button>`).join('');
+  caja.innerHTML = sec[0] === 'inicio'
+    ? '<h4>PILAS en 3 pasos</h4><div class="man-pasos">' + [['1', 'Sube tus promociones', 'Tus diapositivas o tu Excel.', 'diapos'], ['2', 'Carga las plantillas', 'El .zip de tu cadena.', 'plantillas'], ['3', 'Descarga', 'Mira que todo esté bien y descarga.', 'descargar']].map(([n, t, d, m]) => `<button type="button" data-man="${m}"><i>${n}</i><b>${t}</b>${d}</button>`).join('') + '</div>'
+      + '<h4>Lo que más se usa</h4>' + manTemas(M[1][2].filter(t => ['diapos', 'excel', 'blanco', 'ver', 'fotos', 'guardar'].includes(t[0])))
+    : `<h4>${sec[1]}</h4>` + manTemas(sec[2]);
+  caja.scrollTop = 0;
+}
+function buscarManual(txt) {
+  const plano = s => String(s).replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), q = plano(txt).trim();
+  if (!q) return pintarManual(manParte);
+  const pal = q.split(/\s+/), hallados = MANUAL().flatMap(x => x[2]).filter(t => { const s = plano(t[1] + ' ' + t[2]); return pal.every(p => s.includes(p)); });
+  $$('#manNav [aria-current]').forEach(b => b.removeAttribute('aria-current'));
+  $('#manCuerpo').innerHTML = `<h4>${hallados.length ? 'Encontré ' + hallados.length + (hallados.length === 1 ? ' respuesta' : ' respuestas') : 'No encontré nada con eso'}</h4>` + (hallados.length ? manTemas(hallados) : '<p>Prueba con una sola palabra, por ejemplo: foto, combo, fecha.</p>');
+}
+// Abre el manual; con un tema, va directo a esa respuesta
+function abrirManual(tema) {
+  const id = tema === 'entrar' ? 'diapos' : tema, sec = id && MANUAL().find(x => x[2].some(t => t[0] === id));
+  $('#manBusca').value = ''; pintarManual(sec ? sec[0] : 'inicio'); if (!$('#dlgMan').open) $('#dlgMan').showModal();
+  if (sec) { const d = $(`#manCuerpo [data-tema="${id}"]`); d.open = true; d.scrollIntoView({ block: 'start' }); }
+}
+function cablearManual() {
+  $('#btnMan').addEventListener('click', () => abrirManual()); $('#manCerrar').addEventListener('click', () => $('#dlgMan').close());
+  $('#manBusca').addEventListener('input', e => buscarManual(e.target.value));
+  $('#manNav').addEventListener('click', e => { const b = e.target.closest('[data-parte]'); if (b) { $('#manBusca').value = ''; pintarManual(b.dataset.parte); } });
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-man]'); if (b) abrirManual(b.dataset.man); });
+}
+/*FIN MANUAL*/
 
 /* ---------- tabs & toast ---------- */
 function showTab(which) {
@@ -7638,6 +7808,8 @@ function wire() {
   $('#btnAddGaleria').addEventListener('click', () => addField('galeria'));
   cablearEspeciales();
   cablearNovedades();
+  cablearManual();
+  altoTvWall(); new ResizeObserver(altoTvWall).observe(document.querySelector('header.topbar'));
   $('#btnGenerate').addEventListener('click', async () => { await generate(); guardarAl('descarga'); });
   $('#btnMail').addEventListener('click', crearMailing);
   $('#btnMailClear').addEventListener('click', limpiarMailPicks);

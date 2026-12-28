@@ -64,7 +64,13 @@ liviano = liviano.replace('const FOTOS_LISTA = {}, FOTOS_PESO = 0;', 'const FOTO
 NOV = 'const NOVEDADES_IMG = '
 a = liviano.index(NOV) + len(NOV)
 b = liviano.index(';\n', a)
-for ruta, datos in json.loads(liviano[a:b]).items():
+imagenes = json.loads(liviano[a:b])
+# novedades viejas que ya no se usan
+for d, _, fs in os.walk(os.path.join(DESTINO, 'novedades')):
+    for n in fs:
+        if os.path.relpath(os.path.join(d, n), DESTINO).replace(os.sep, '/') not in imagenes:
+            os.remove(os.path.join(d, n))
+for ruta, datos in imagenes.items():
     assert ruta.startswith('novedades/') and '..' not in ruta
     f = os.path.join(DESTINO, ruta)
     os.makedirs(os.path.dirname(f), exist_ok=True)
