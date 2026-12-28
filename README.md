@@ -57,4 +57,4 @@ abre al instante, y una corrección del código son 1,3 MB.
 
 ## Novedades
 
-Cada actualización importante lleva sus slides (qué cambió y cómo se usa, paso a paso). Se agrega una entrada **arriba** de la lista `NOVEDADES` en el código, con un `id` nuevo, su nombre, su fecha y sus imágenes en `NOVEDADES_IMG`. Sale sola la primera vez que se abre PILAS y queda en el botón "Novedades". Los arreglos pequeños no llevan entrada.
+cada actualización, aunque sea mínima lleva sus slides (qué cambió y cómo se usa, paso a paso). Se agrega una entrada **arriba** de la lista `NOVEDADES` en el código, con un `id` nuevo, su nombre, su fecha y sus imágenes en `NOVEDADES_IMG`. Sale sola la primera vez que se abre PILAS y queda en el botón "Novedades". Los arreglos pequeños no llevan entrada.
