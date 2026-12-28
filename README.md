@@ -55,6 +55,8 @@ mano.
 La primera visita descarga unos 10,5 MB entre las dos piezas; de ahí en adelante
 abre al instante, y una corrección del código son 1,3 MB.
 
-## Novedades
+## Novedades y manual
 
-cada actualización, aunque sea mínima lleva sus slides (qué cambió y cómo se usa, paso a paso). Se agrega una entrada **arriba** de la lista `NOVEDADES` en el código, con un `id` nuevo, su nombre, su fecha y sus imágenes en `NOVEDADES_IMG`. Sale sola la primera vez que se abre PILAS y queda en el botón "Novedades".
+Toda actualización, aunque sea mínima, lleva su entrada **arriba** de la lista `NOVEDADES`: un `id` nuevo, su nombre, su fecha y sus imágenes en `NOVEDADES_IMG`. Máximo 3 o 4 slides muy simples: un título, una frase y una imagen grande. Sale sola la primera vez que se abre PILAS y queda en el botón "Novedades". La campanita se mueve hasta que la persona llega al último slide.
+
+El detalle, los errores y las preguntas van en el botón "Manual" (`MANUAL` en el código), que se actualiza con cada cambio.
