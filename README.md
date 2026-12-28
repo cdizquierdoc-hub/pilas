@@ -55,6 +55,12 @@ mano.
 La primera visita descarga unos 10,5 MB entre las dos piezas; de ahí en adelante
 abre al instante, y una corrección del código son 1,3 MB.
 
+## Campañas (plantillas)
+
+Las plantillas ya no se suben a mano: en el paso 2 se elige cadena, mes y campaña, y PILAS recuerda la última. La lista está en `CAMPANAS` dentro del `index.html`; cada campaña es un `.json` de la carpeta `plantillas/`, con sus fondos y tipografías como archivos sueltos. El nombre de cada archivo es la huella de su contenido, así que nunca queda uno viejo guardado en el navegador. Solo se baja la campaña elegida.
+
+La primera de cada cadena en la lista es la que sale por defecto.
+
 ## Novedades y manual
 
 Toda actualización, aunque sea mínima, lleva su entrada **arriba** de la lista `NOVEDADES`: un `id` nuevo, su nombre, su fecha y sus imágenes en `NOVEDADES_IMG`. Máximo 3 o 4 slides muy simples: un título, una frase y una imagen grande. Sale sola la primera vez que se abre PILAS y queda en el botón "Novedades". La campanita se mueve hasta que la persona llega al último slide.

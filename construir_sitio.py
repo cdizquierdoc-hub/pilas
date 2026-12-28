@@ -76,6 +76,23 @@ for ruta, datos in imagenes.items():
     os.makedirs(os.path.dirname(f), exist_ok=True)
     io.open(f, 'wb').write(base64.b64decode(datos))
 liviano = liviano[:a] + '{}' + liviano[b:]
+# Las plantillas de cada campaña: archivos sueltos con su huella como nombre. Se baja solo la campaña elegida
+import re
+carpeta = os.path.join(DESTINO, 'plantillas')
+os.makedirs(carpeta, exist_ok=True)
+puestas = {}
+def suelta(m):
+    puestas[m.group(1)] = base64.b64decode(m.group(2))
+    return ''
+liviano = re.sub(r'<script type="text/plain" data-camp="([0-9a-f]{16}\.\w+)">([A-Za-z0-9+/=]*)</script>\n', suelta, liviano)
+assert puestas and liviano.count('text/plain" data-camp="') == 1, 'quedaron plantillas dentro del index'
+for n, datos in puestas.items():
+    f = os.path.join(carpeta, n)
+    if not os.path.exists(f):
+        io.open(f, 'wb').write(datos)
+for n in os.listdir(carpeta):
+    if n not in puestas:
+        os.remove(os.path.join(carpeta, n))
 io.open(os.path.join(DESTINO, 'index.html'), 'w', encoding='utf-8').write(liviano)
 
 mb = lambda n: n / 1048576
