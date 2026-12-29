@@ -15,7 +15,9 @@ Japón, MultiNOVA, Motozone y Pagamenos.
 - Arma las piezas en tres formatos: **stories** (1080×1350), **TV Wall**
   (1920×1080) y **post** (1080×1080), en crédito, contado y combo.
 - Arma el **mailing** de Crecos, Orve y Japón con 2 a 4 promociones: una sola imagen de
-  1000 × 3802 px (botón **+ Mailing**).
+  1000 × 3802 px (botón **Armar mailing**, se edita en Editar plantilla).
+- **Descargar todo** baja en un solo ZIP promociones, combos, precios desde,
+  autoliquidables y mailing.
 - Descarga todo en un ZIP, con una carpeta por formato.
 - Trae **TV Wall Studio** adentro, para pasar los reels de Instagram al TV wall
   de las tiendas.
