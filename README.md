@@ -14,6 +14,8 @@ Japón, MultiNOVA, Motozone y Pagamenos.
   marca, descripción, forma de pago, cuota y regalo.
 - Arma las piezas en tres formatos: **stories** (1080×1350), **TV Wall**
   (1920×1080) y **post** (1080×1080), en crédito, contado y combo.
+- Arma el **mailing** de cada campaña con 2 a 4 promociones: una sola imagen de
+  1000 × 3802 px (botón **+ Mailing**).
 - Descarga todo en un ZIP, con una carpeta por formato.
 - Trae **TV Wall Studio** adentro, para pasar los reels de Instagram al TV wall
   de las tiendas.
